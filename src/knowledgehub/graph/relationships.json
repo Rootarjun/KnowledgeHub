@@ -1,0 +1,34 @@
+{
+  "entities": [
+    {"name": "POL-001", "type": "Policy"},
+    {"name": "POL-002", "type": "Policy"},
+    {"name": "POL-004", "type": "Policy"},
+    {"name": "OwnDamageCoverage", "type": "Coverage"},
+    {"name": "ThirdPartyCoverage", "type": "Coverage"},
+    {"name": "TheftCoverage", "type": "Coverage"},
+    {"name": "WearAndTear", "type": "Exclusion"},
+    {"name": "Deductible", "type": "Deductible"},
+    {"name": "SOP-001", "type": "SOP"},
+    {"name": "SOP-002", "type": "SOP"},
+    {"name": "AccidentPhotographs", "type": "EvidenceType"},
+    {"name": "AccidentClaim", "type": "ClaimType"},
+    {"name": "CollisionDamage", "type": "DamageType"}
+  ],
+  "relationships": [
+    {"source": "POL-001", "relation": "INCLUDES", "target": "OwnDamageCoverage"},
+    {"source": "POL-002", "relation": "INCLUDES", "target": "ThirdPartyCoverage"},
+    {"source": "POL-004", "relation": "INCLUDES", "target": "TheftCoverage"},
+    {"source": "OwnDamageCoverage", "relation": "EXCLUDES", "target": "WearAndTear"},
+    {"source": "OwnDamageCoverage", "relation": "SUBJECT_TO", "target": "Deductible"},
+    {"source": "OwnDamageCoverage", "relation": "COVERS", "target": "CollisionDamage"},
+    {"source": "ThirdPartyCoverage", "relation": "RELATED_TO", "target": "AccidentClaim"},
+    {"source": "TheftCoverage", "relation": "RELATED_TO", "target": "AccidentClaim"},
+    {"source": "SOP-001", "relation": "HANDLES", "target": "AccidentClaim"},
+    {"source": "SOP-002", "relation": "REQUIRES", "target": "AccidentPhotographs"},
+    {"source": "AccidentClaim", "relation": "REQUIRES", "target": "AccidentPhotographs"},
+    {"source": "CollisionDamage", "relation": "RELATED_TO", "target": "AccidentClaim"},
+    {"source": "POL-001", "relation": "RELATED_TO", "target": "SOP-001"},
+    {"source": "POL-002", "relation": "RELATED_TO", "target": "SOP-002"},
+    {"source": "POL-004", "relation": "RELATED_TO", "target": "SOP-001"}
+  ]
+}

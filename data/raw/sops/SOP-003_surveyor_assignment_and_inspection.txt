@@ -1,0 +1,21 @@
+Surveyor Assignment and Inspection
+
+Purpose
+Describe the operational steps before assigning a surveyor.
+
+Pre-assignment checklist
+Confirm claim ID and policy lookup result are available.
+Check incident date and policy period; exceptions require reviewer attention.
+Review available photographs and damage description.
+Confirm claimant availability and preferred inspection location using synthetic data only.
+Identify whether the claim requires specialist inspection.
+
+Procedure
+Assign a surveyor from the synthetic roster based on region and workload.
+Record surveyor ID, assignment timestamp and expected inspection date.
+Send the evidence pack through the simulated workflow only.
+Update claim status to surveyor_assigned.
+
+Control points
+Do not assign as approved or payable merely because a surveyor is assigned.
+If evidence is missing, record the missing items and route for follow-up.

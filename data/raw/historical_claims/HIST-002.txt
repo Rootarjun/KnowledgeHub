@@ -1,0 +1,14 @@
+Historical Claim Summary HIST-002
+
+Case profile
+Claim type: motor. Damage type: windscreen. Policy type: comprehensive.
+Created date: {date}. Outcome label: {outcome}.
+
+Operational summary
+Glass damage was considered under the active comprehensive policy after inspection.
+
+Repair context
+Indicative repair amount band: INR 8,000–15,000. This band is historical context only and must not be used as a current quote or policy rule.
+
+Use in retrieval
+This document is a synthetic historical example. It does not establish coverage for a new claim. Verify current policy wording and structured claim data independently.

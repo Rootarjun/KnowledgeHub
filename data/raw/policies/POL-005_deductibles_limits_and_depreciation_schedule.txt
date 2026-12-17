@@ -1,0 +1,13 @@
+Deductibles, Limits and Depreciation Schedule
+
+1. Standard deductible
+The standard own-damage deductible for the synthetic sample schedule is INR 2,000 per claim unless a policy-specific schedule states otherwise.
+The deductible reduces the payable admissible amount; it does not convert an excluded loss into a covered loss.
+
+2. Parts depreciation
+For this training dataset, apply 10 percent depreciation to eligible replaced plastic parts and 5 percent to eligible metal parts unless a case-specific schedule overrides it.
+Do not apply depreciation to labour in this simplified exercise.
+
+3. Limits
+The maximum admissible amount cannot exceed the insured declared value or the applicable sub-limit in the schedule.
+If the required schedule value is missing, return needs_review rather than assuming a limit.

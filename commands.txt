@@ -1,0 +1,6 @@
+AT ROOT:
+$env:PYTHONPATH = "src"
+python -m streamlit run frontend/app.py 
+python -m uvicorn knowledgehub.api.main:app --reload
+python -m streamlit run .\frontend\updated_app.py
+

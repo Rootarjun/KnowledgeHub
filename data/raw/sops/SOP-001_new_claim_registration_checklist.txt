@@ -1,0 +1,19 @@
+New Claim Registration Checklist
+
+Purpose
+Register a new motor claim consistently and create a traceable case record.
+
+Required inputs
+Claim notification, policy number, incident date and approximate time, vehicle registration, claimant contact reference (use synthetic IDs only), incident location at city level, damage description and available photographs.
+
+Procedure
+Create a unique claim ID and record the received timestamp.
+Validate that the policy number exists in the synthetic policy register.
+Record the incident date exactly as supplied; do not alter it to fit the policy period.
+Set status to pending_documents if mandatory information is missing, otherwise registered.
+Record source channel and assigned team.
+
+Control points
+Do not mark a claim covered during registration.
+If the policy number is not found, route to manual data correction.
+Record all changes in the audit log.

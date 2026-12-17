@@ -1,0 +1,13 @@
+Policy Period, Renewal and Cancellation Rules
+
+1. Effective period
+Cover starts and ends at the timestamps recorded in the policy schedule. For this dataset, compare incident date inclusively with effective_date and expiry_date.
+An incident before the effective date or after the expiry date is outside the policy period and must not be treated as active cover.
+
+2. Renewal
+A renewal quotation or payment reminder does not itself extend cover. The renewed policy record must show a new effective period.
+If the renewal record is unavailable, return needs_review and request the renewed schedule.
+
+3. Cancellation
+A cancellation recorded before the incident date may affect policy status. Use the cancellation effective date in the structured policy record.
+Do not infer active status from a policy number alone.

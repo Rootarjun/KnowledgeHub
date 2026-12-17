@@ -1,0 +1,21 @@
+question_id,question,answer,citations,citation_validity,answer_fact_coverage,abstention_accuracy,abstained
+Q01,What documents are required when registering a new motor claim?,"Required documents and information depend on the specific policy and operating procedures:
+
+**Policy Requirements:**
+* **General Claims (POL-001):** Claim notification, policy details, vehicle registration, driving licence details, incident description, and photographs (where available) [POL-001-chunk-2]. A police report is required for theft, third-party injury, or where required by law or the investigation process [POL-001-chunk-2].
+* **Third-Party Claims (POL-002):** Incident details, available third-party information, photographs, and any police or authority reference where applicable [POL-002-chunk-1].
+
+**Standard Operating Procedures (SOPs):**
+* **Claim Registration Checklist (SOP-001):** Required inputs include claim notification, policy number, incident date and approximate time, vehicle registration, claimant contact reference, incident location (city level), damage description, and available photographs [SOP-001-chunk-0].
+* **Accident Evidence Requirements (SOP-002):** Front, rear, left, and right vehicle photographs (where available), close-up photographs of damaged areas showing context, incident description/date/time, vehicle registration, policy schedule, and a police report or authority reference when required by law, injury, or third-party circumstances [SOP-002-chunk-0].","POL-001-chunk-2, POL-002-chunk-1, SOP-001-chunk-0, SOP-002-chunk-0",1.0,0.75,1,False
+Q02,What photographs should be collected for accident damage?,"According to SOP-002, the required photographs to collect for accidental damage (where available) are:
+- Front, rear, left, and right vehicle photographs.
+- Close-up photographs of each damaged area along with a reference view showing the vehicle context.",SOP-002-chunk-0,1.0,0.0,1,False
+Q03,What must be checked before a surveyor is assigned?,"According to the pre-assignment checklist in SOP-003, the following must be checked before a surveyor is assigned:
+1. Confirm that the claim ID and policy lookup result are available.
+2. Check the incident date and policy period (exceptions require reviewer attention).
+3. Review available photographs and damage description.
+4. Confirm claimant availability and preferred inspection location using synthetic data only.
+5. Identify whether the claim requires specialist inspection.",SOP-003-chunk-0,1.0,0.3333333333333333,1,False
+Q04,Does third-party-only cover damage to the policyholder's own vehicle?,"No. A third-party-only policy does not cover damage to the policyholder's own vehicle. Own-damage cover is not provided under this wording, and damage to the insured vehicle—such as collision damage to bumpers, doors, glass, or body panels—is explicitly excluded.",POL-002-chunk-0,1.0,0.0,1,False
+Q05,When may accidental front bumper damage be considered under comprehensive cover?,"Under comprehensive motor cover, accidental front bumper damage (such as from a front-bumper impact in a road collision) may fall within own-damage cover when the event is sudden, unintended, and occurs during the period of insurance. This coverage is subject to inspection, policy conditions, deductibles, and exclusions.","POL-001-chunk-0, POL-001-chunk-1",1.0,0.0,1,False

@@ -1,0 +1,35 @@
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    google_api_key: str
+    embedding_model: str = "gemini-embedding-001"
+    chroma_path: str = "storage/chroma_db"
+    collection_name: str = "knowledgehub_claims"
+    chunk_size: int = 900
+    chunk_overlap: int = 100
+    app_user_id: str = ""
+    app_user_role: str =""
+
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    @property
+    def chroma_directory(self) -> Path:
+        return PROJECT_ROOT / self.chroma_path
+
+    @property
+    def raw_data_directory(self) -> Path:
+        return PROJECT_ROOT / "data" / "raw"
+
+
+def get_settings() -> Settings:
+    return Settings()

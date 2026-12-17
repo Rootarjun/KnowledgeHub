@@ -1,0 +1,14 @@
+Historical Claim Summary HIST-008
+
+Case profile
+Claim type: motor. Damage type: side_mirror. Policy type: comprehensive.
+Created date: {date}. Outcome label: {outcome}.
+
+Operational summary
+Accidental impact was supported by inspection and policy schedule review.
+
+Repair context
+Indicative repair amount band: INR 5,000–12,000. This band is historical context only and must not be used as a current quote or policy rule.
+
+Use in retrieval
+This document is a synthetic historical example. It does not establish coverage for a new claim. Verify current policy wording and structured claim data independently.

@@ -1,0 +1,14 @@
+Historical Claim Summary HIST-007
+
+Case profile
+Claim type: motor. Damage type: fire_damage. Policy type: comprehensive.
+Created date: {date}. Outcome label: {outcome}.
+
+Operational summary
+Cause of fire required investigation and supporting authority documentation.
+
+Repair context
+Indicative repair amount band: INR 75,000–1,50,000. This band is historical context only and must not be used as a current quote or policy rule.
+
+Use in retrieval
+This document is a synthetic historical example. It does not establish coverage for a new claim. Verify current policy wording and structured claim data independently.
