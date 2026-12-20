@@ -4,6 +4,7 @@ from time import monotonic
 
 from knowledgehub.retrieval.dense import dense_search
 from knowledgehub.retrieval.bm25 import bm25_search
+from knowledgehub.reliability.resilience import run_with_recovery
 
 
 CACHE_TTL = 300
@@ -54,16 +55,14 @@ def _cached_search(
         "version": version,
     }
 
-    dense_results = dense_search(
-        question,
-        top_k=8,
-        **filters,
+    dense_results = run_with_recovery(
+        lambda: dense_search(question, top_k=8, **filters),
+        lambda: [], name="retrieval:dense", timeout=8,
     )
 
-    bm25_results = bm25_search(
-        question,
-        top_k=8,
-        **filters,
+    bm25_results = run_with_recovery(
+        lambda: bm25_search(question, top_k=8, **filters),
+        lambda: [], name="retrieval:bm25", timeout=8,
     )
 
     return reciprocal_rank_fusion(

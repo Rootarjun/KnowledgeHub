@@ -2,9 +2,7 @@ from functools import lru_cache
 
 from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_google_genai import ChatGoogleGenerativeAI
-
-from knowledgehub.config.settings import get_settings
+from knowledgehub.reliability.models import get_chat_model
 from knowledgehub.schemas.specialists import PolicyFinding
 
 
@@ -46,13 +44,7 @@ Policy evidence:
 
 @lru_cache(maxsize=1)
 def get_policy_model():
-    settings = get_settings()
-
-    return ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash-lite",
-        google_api_key=settings.google_api_key,
-        temperature=0,
-    )
+    return get_chat_model()
 
 
 def analyze_policy(

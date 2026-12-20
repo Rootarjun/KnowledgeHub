@@ -3,6 +3,7 @@ from knowledgehub.retrieval.dense import dense_search
 from knowledgehub.retrieval.bm25 import bm25_search
 from datetime import date
 from knowledgehub.cache.retrieval_cache import cached_hybrid_search
+from knowledgehub.observability.callbacks import trace_retrieval
 
 
 def reciprocal_rank_fusion(
@@ -45,7 +46,7 @@ def hybrid_search(
     version: str | None = None,
 ) -> list[dict]:
 
-    return cached_hybrid_search(
+    return trace_retrieval("hybrid_search", lambda: cached_hybrid_search(
         question=question,
         top_k=top_k,
         source_types=source_types,
@@ -53,4 +54,4 @@ def hybrid_search(
         department=department,
         effective_date=effective_date,
         version=version,
-    )
+    ))

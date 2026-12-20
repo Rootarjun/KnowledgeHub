@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from knowledgehub.api.routes.knowledge import get_current_user
+from knowledgehub.api.auth import get_current_user
 from knowledgehub.schemas.reviews import ReviewDecision
 from knowledgehub.services.review_workflow import submit_review_decision
 

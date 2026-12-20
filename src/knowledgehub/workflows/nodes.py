@@ -11,8 +11,13 @@ from knowledgehub.agents.assessment_coordinator import coordinate_assessment
 from langgraph.types import interrupt
 
 from knowledgehub.services.reviews import create_review_request
+from knowledgehub.reliability.resilience import run_with_recovery
 def load_claim(state: ClaimAssessmentState) -> dict:
-    result = get_claim_details(state["claim_id"])
+    result = run_with_recovery(
+        lambda: get_claim_details(state["claim_id"]),
+        lambda: {"ok": False, "error_code": "CLAIM_TOOL_UNAVAILABLE"},
+        name="workflow:claim", timeout=8,
+    )
 
     if not result["ok"]:
         return {
@@ -32,10 +37,14 @@ def load_claim(state: ClaimAssessmentState) -> dict:
 def check_policy(state: ClaimAssessmentState) -> dict:
     claim = state["claim"]
 
-    result = lookup_policy_coverage(
-        policy_number=claim["policy_number"],
-        incident_date=claim["incident_date"],
-        damage_type=claim["damage_type"],
+    result = run_with_recovery(
+        lambda: lookup_policy_coverage(
+            policy_number=claim["policy_number"],
+            incident_date=claim["incident_date"],
+            damage_type=claim["damage_type"],
+        ),
+        lambda: {"ok": False, "error_code": "POLICY_TOOL_UNAVAILABLE"},
+        name="workflow:policy", timeout=8,
     )
 
     if not result["ok"]:
@@ -75,10 +84,14 @@ def retrieve_evidence(state: ClaimAssessmentState) -> dict:
 def calculate_estimate(state: ClaimAssessmentState) -> dict:
     claim = state["claim"]
 
-    result = calculate_repair_estimate(
-        damage_type=claim["damage_type"],
-        vehicle_type=claim["vehicle_type"],
-        severity=claim["severity"],
+    result = run_with_recovery(
+        lambda: calculate_repair_estimate(
+            damage_type=claim["damage_type"],
+            vehicle_type=claim["vehicle_type"],
+            severity=claim["severity"],
+        ),
+        lambda: {"ok": False, "error_code": "ESTIMATE_TOOL_UNAVAILABLE"},
+        name="workflow:estimate", timeout=8,
     )
 
     if not result["ok"]:
@@ -134,7 +147,7 @@ def route_assessment(state: ClaimAssessmentState) -> str:
     if state["missing_information"]:
         return "needs_information"
 
-    return "ready_for_human_review"
+    return "approved"
 def policy_specialist_node(state: ClaimAssessmentState) -> dict:
     finding = analyze_policy(
         claim=state["claim"],
@@ -242,6 +255,9 @@ def apply_review_decision(state: ClaimAssessmentState) -> dict:
 
     elif action == "request_more_information":
         new_status = "needs_information"
+
+    elif action == "reject":
+        new_status = "rejected"
 
     else:
         raise ValueError("Invalid review decision")

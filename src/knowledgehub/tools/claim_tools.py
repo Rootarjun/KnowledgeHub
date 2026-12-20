@@ -1,7 +1,7 @@
 from datetime import date
 
 from knowledgehub.repositories.claims import (
-    get_claims_data,
+    get_claim,
     get_policies_data,
 )
 from knowledgehub.schemas.claims import (
@@ -14,15 +14,9 @@ from knowledgehub.schemas.claims import RepairEstimateInput
 def get_claim_details(claim_id: str) -> dict:
     request = ClaimDetailsInput(claim_id=claim_id)
 
-    data = get_claims_data()
-    claims = data if isinstance(data, list) else data["claims"]
-
-    for claim in claims:
-        if claim["claim_id"] == request.claim_id:
-            return {
-                "ok": True,
-                "claim": claim,
-            }
+    claim = get_claim(request.claim_id)
+    if claim is not None:
+        return {"ok": True, "claim": claim}
 
     return {
         "ok": False,

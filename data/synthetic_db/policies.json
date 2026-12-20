@@ -108,5 +108,17 @@
     "insured_declared_value": 900000,
     "deductible_inr": 3500,
     "status": "active"
+  },
+  {
+   "policy_number": "POLICY-5011",
+    "policy_type": "comprehensive",
+    "document_id": "POL-001",
+    "effective_date": "2026-01-01",
+    "expiry_date": "2026-12-31",
+    "cancelled_effective_date": null,
+    "insured_declared_value": 610000,
+    "deductible_inr": 2000,
+    "status": "active"
   }
+
 ]

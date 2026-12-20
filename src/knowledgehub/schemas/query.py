@@ -40,6 +40,7 @@ class RetrievedChunk(BaseModel):
 class KnowledgeQueryResponse(BaseModel):
     answer: str
     citations: list[str]
+    citation_confidence: dict[str, float]
     retrieved_chunks: list[RetrievedChunk]
     abstained: bool
     rewritten_query: str

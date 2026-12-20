@@ -18,7 +18,7 @@ def coordinate_assessment(
         recommendation = "needs_information"
 
     else:
-        recommendation = "ready_for_human_review"
+        recommendation = "approved"
 
     summary = (
         f"Claim {claim['claim_id']} concerns "

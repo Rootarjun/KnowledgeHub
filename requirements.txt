@@ -1,6 +1,8 @@
 langchain-core
 langchain-text-splitters
 langchain-google-genai
+langchain-groq
+google-api-core
 chromadb
 pypdf
 python-docx
@@ -15,5 +17,8 @@ rank-bm25
 fastapi
 uvicorn
 langgraph-checkpoint-sqlite
+langgraph
 streamlit
 requests
+deepeval==4.3.7
+bert-score==0.3.13

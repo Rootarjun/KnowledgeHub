@@ -3,9 +3,7 @@ from functools import lru_cache
 from pydantic import BaseModel, Field
 from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.prompts import PromptTemplate
-from langchain_google_genai import ChatGoogleGenerativeAI
-
-from knowledgehub.config.settings import get_settings
+from knowledgehub.reliability.models import get_chat_model
 from knowledgehub.retrieval.hybrid import hybrid_search
 
 
@@ -15,13 +13,7 @@ class RelevanceScore(BaseModel):
 
 @lru_cache(maxsize=1)
 def get_reranker():
-    settings = get_settings()
-
-    return ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash-lite",
-        google_api_key=settings.google_api_key,
-        temperature=0,
-    )
+    return get_chat_model()
 
 
 def rerank_chunks(

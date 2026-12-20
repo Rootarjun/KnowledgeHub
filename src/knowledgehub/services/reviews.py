@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -13,13 +14,18 @@ DB_PATH = (
 )
 
 
+@contextmanager
 def get_connection():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
 
-    return connection
+    try:
+        with connection:
+            yield connection
+    finally:
+        connection.close()
 
 
 def initialize_review_db():
@@ -46,6 +52,7 @@ def initialize_review_db():
                 old_status TEXT,
                 new_status TEXT NOT NULL,
                 reason TEXT,
+                sanctioned_amount REAL,
                 timestamp TEXT NOT NULL
             )
         """)
@@ -57,6 +64,14 @@ def initialize_review_db():
             connection.execute(
         "ALTER TABLE reviews ADD COLUMN sanctioned_amount REAL"
     )
+        audit_columns = {
+            row["name"]
+            for row in connection.execute("PRAGMA table_info(review_audit)")
+        }
+        if "sanctioned_amount" not in audit_columns:
+            connection.execute(
+                "ALTER TABLE review_audit ADD COLUMN sanctioned_amount REAL"
+            )
 
 
 def create_review_request(
@@ -209,32 +224,17 @@ def save_review_decision(
                 (new_status, sanctioned_amount, review_id),
             )
 
-    connection.execute(
-    """
-    INSERT INTO review_audit (
-        audit_id,
-        review_id,
-        reviewer_id,
-        decision,
-        old_status,
-        new_status,
-        reason,
-        sanctioned_amount,
-        timestamp
-    )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """,
-    (
-        str(uuid4()),
-        review_id,
-        reviewer_id,
-        decision,
-        old_status,
-        new_status,
-        reason,
-        sanctioned_amount,
-        timestamp,
-    ),
-)
+        connection.execute(
+            """
+            INSERT INTO review_audit (
+                audit_id, review_id, reviewer_id, decision, old_status,
+                new_status, reason, sanctioned_amount, timestamp
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                str(uuid4()), review_id, reviewer_id, decision, old_status,
+                new_status, reason, sanctioned_amount, timestamp,
+            ),
+        )
 
     return get_review_request(review_id)

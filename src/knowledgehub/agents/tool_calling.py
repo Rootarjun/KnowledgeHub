@@ -5,10 +5,11 @@ from functools import lru_cache
 
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import StructuredTool
-from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import ValidationError
 
-from knowledgehub.config.settings import get_settings
+from knowledgehub.reliability.models import get_chat_model
+from knowledgehub.observability.callbacks import get_callback_handler, emit_event
+from knowledgehub.reliability.resilience import run_with_recovery
 from knowledgehub.schemas.claims import (
     ClaimDetailsInput,
     PolicyCoverageInput,
@@ -63,13 +64,7 @@ TOOL_MAP = {tool.name: tool for tool in TOOLS}
 
 @lru_cache(maxsize=1)
 def get_tool_model():
-    settings = get_settings()
-
-    return ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash-lite",
-        google_api_key=settings.google_api_key,
-        temperature=0,
-    ).bind_tools(TOOLS)
+    return get_chat_model().bind_tools(TOOLS)
 
 
 def execute_tool(name: str, arguments: dict) -> dict:
@@ -83,19 +78,28 @@ def execute_tool(name: str, arguments: dict) -> dict:
         if tool is None:
             status = "error"
             error_code = "UNKNOWN_TOOL"
+            emit_event("tool_error", name=name, error_type=error_code)
             return {"ok": False, "error_code": error_code}
 
-        result = tool.invoke(arguments)
+        if tool.args_schema:
+            tool.args_schema.model_validate(arguments)
+        result = run_with_recovery(
+            lambda: tool.invoke(arguments, config={"callbacks": [get_callback_handler()]}),
+            lambda: {"ok": False, "error_code": "TOOL_UNAVAILABLE"},
+            name=f"tool:{name}", timeout=8,
+        )
 
         if isinstance(result, dict) and result.get("ok") is False:
             status = "error"
             error_code = result.get("error_code")
+            emit_event("tool_result_error", name=name, error_type=error_code)
 
         return result
 
     except ValidationError as error:
         status = "error"
         error_code = "INVALID_ARGUMENTS"
+        emit_event("tool_error", name=name, error_type=error_code)
 
         return {
             "ok": False,
@@ -106,6 +110,7 @@ def execute_tool(name: str, arguments: dict) -> dict:
     except Exception:
         status = "error"
         error_code = "TOOL_EXECUTION_ERROR"
+        emit_event("tool_error", name=name, error_type=error_code)
 
         return {
             "ok": False,
@@ -114,9 +119,8 @@ def execute_tool(name: str, arguments: dict) -> dict:
 
     finally:
         logger.info(
-            "tool=%s arguments=%s status=%s duration_ms=%.2f error_code=%s",
+            "tool=%s status=%s duration_ms=%.2f error_code=%s",
             name,
-            arguments,
             status,
             (time.perf_counter() - start) * 1000,
             error_code,

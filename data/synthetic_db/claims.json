@@ -189,5 +189,29 @@
       "fire_authority_report",
       "inspection_findings"
     ]
+  },
+   {
+    "claim_id": "CLM-1011",
+    "policy_number": "POLICY-5011",
+    "incident_date": "2026-12-10",
+    "claim_status": "registered",
+    "vehicle_type": "sedan",
+    "damage_type": "front_bumper",
+    "severity": "minor",
+    "reported_description": "Front bumper scratched in a low-speed collision. The vehicle was being used normally, and the incident occurred during the active policy period.",
+    "estimated_damage_amount": 12000,
+    "assigned_team": "motor_assessment",
+    "evidence_present": [
+      "incident_description",
+      "front_photo",
+      "close_up_damage_photos",
+      "rear_photo",
+      "left_photo",
+      "right_photo",
+      "policy_schedule",
+      "vehicle_registration"
+    ],
+    "evidence_missing": []
   }
+
 ]

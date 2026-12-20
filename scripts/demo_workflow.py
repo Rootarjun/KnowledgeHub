@@ -22,7 +22,7 @@ def run_assessment(
 
     config = {
         "configurable": {
-            "thread_id": str(uuid4()),
+            "thread_id": thread_id,
         },
         "recursion_limit": 15,
     }

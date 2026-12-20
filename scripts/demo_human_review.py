@@ -25,7 +25,7 @@ def main():
         "recursion_limit": 20,
     }
 
-    with get_workflow() as workflow:
+    with get_workflow(include_review=True) as workflow:
         result = workflow.invoke(state, config=config)
 
         snapshot = workflow.get_state(config)

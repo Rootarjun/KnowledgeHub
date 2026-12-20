@@ -28,7 +28,7 @@ def submit_review_decision(
         "recursion_limit": 20,
     }
 
-    with get_workflow() as workflow:
+    with get_workflow(include_review=True) as workflow:
         snapshot = workflow.get_state(config)
 
         if not snapshot.next or "await_human_review" not in snapshot.next:

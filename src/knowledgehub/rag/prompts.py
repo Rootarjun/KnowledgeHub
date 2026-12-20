@@ -21,6 +21,11 @@ Rules:
 9. Use the conversation history only to understand references
    in the original question. Do not treat previous answers
    as evidence of policy coverage.
+10. For each cited chunk, give a confidence score from 0 to 1 for how
+    directly that chunk supports the answer to this specific question.
+11. If the question is outside insurance claims or the supplied context
+    is only tangentially related, abstain and return no citations or scores.
+12. Score conservatively. A related topic alone is not direct evidence.
 
 Return a structured answer following the provided format instructions.
 
