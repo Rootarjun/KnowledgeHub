@@ -6,7 +6,6 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 logs/
-storage/
 data/synthetic_db/*.sqlite
 monitoring/tmp/
 artifacts/cache/
