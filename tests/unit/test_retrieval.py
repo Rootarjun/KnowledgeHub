@@ -1,4 +1,5 @@
-from unittest.mock import Mock
+from langchain_core.messages import AIMessage
+from langchain_core.runnables import RunnableLambda
 
 from knowledgehub.retrieval.bm25 import tokenize
 from knowledgehub.retrieval.hybrid import reciprocal_rank_fusion
@@ -34,8 +35,7 @@ def test_rrf_ranking():
 
 
 def test_reranking(monkeypatch):
-    model = Mock()
-    model.invoke.return_value.content = '{"score": 8}'
+    model = RunnableLambda(lambda _: AIMessage(content='{"score": 8}'))
 
     monkeypatch.setattr(
         "knowledgehub.retrieval.reranker.get_reranker",

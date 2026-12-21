@@ -2,9 +2,10 @@ from functools import lru_cache
 
 from pydantic import BaseModel, Field
 from langchain_core.output_parsers import PydanticOutputParser
-from langchain_core.prompts import PromptTemplate
+from knowledgehub.prompts.relevance_reranking import RELEVANCE_RERANK_PROMPT
 from knowledgehub.reliability.models import get_chat_model
 from knowledgehub.retrieval.hybrid import hybrid_search
+from knowledgehub.security.guardrails import safe_chunks
 
 
 class RelevanceScore(BaseModel):
@@ -21,6 +22,7 @@ def rerank_chunks(
     chunks: list[dict],
     top_k: int = 5,
 ) -> list[dict]:
+    chunks = safe_chunks(chunks)
     if not question.strip() or not chunks or top_k < 1:
         return []
 
@@ -28,24 +30,8 @@ def rerank_chunks(
         pydantic_object=RelevanceScore
     )
 
-    prompt = PromptTemplate(
-        template="""
-Evaluate how relevant the passage is to the question.
-
-Give a relevance score from 0 to 10.
-
-Question:
-{question}
-
-Passage:
-{passage}
-
-{format_instructions}
-""",
-        input_variables=["question", "passage"],
-        partial_variables={
-            "format_instructions": parser.get_format_instructions()
-        },
+    prompt = RELEVANCE_RERANK_PROMPT.partial(
+        format_instructions=parser.get_format_instructions()
     )
 
     chain = prompt | get_reranker() | parser
@@ -75,11 +61,17 @@ def hybrid_reranked_search(
     question: str,
     top_k: int = 5,
     source_types: list[str] | None = None,
+    role: str | None = None,
+    department: str | None = None,
+    effective_date=None,
+    version: str | None = None,
 ) -> list[dict]:
     candidates = hybrid_search(
         question=question,
         top_k=8,
         source_types=source_types,
+        role=role, department=department,
+        effective_date=effective_date, version=version,
     )
 
     return rerank_chunks(

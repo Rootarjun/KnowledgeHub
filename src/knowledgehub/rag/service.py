@@ -5,7 +5,8 @@ from langchain_core.output_parsers import PydanticOutputParser
 from pydantic import BaseModel, Field
 
 from knowledgehub.reliability.models import get_chat_model
-from knowledgehub.rag.prompts import RAG_PROMPT
+from knowledgehub.reliability.models import ModelCapacityError
+from knowledgehub.prompts.rag_answer import RAG_PROMPT
 from knowledgehub.retrieval.reranker import hybrid_reranked_search
 from knowledgehub.retrieval.hybrid import hybrid_search
 from datetime import date
@@ -14,6 +15,9 @@ from knowledgehub.memory.contextualizer import contextualize_query
 from knowledgehub.memory.session_store import add_interaction
 from knowledgehub.graph.knowledge_graph import expand_query
 from knowledgehub.security.filters import get_allowed_access_levels
+from knowledgehub.security.guardrails import REFUSAL, redact_text, safe_chunks, validate_question, is_prompt_injection
+from knowledgehub.router.context_router import route_context
+from knowledgehub.observability.logging_config import log_event
 
 
 class RAGAnswer(BaseModel):
@@ -171,17 +175,21 @@ def answer_question(
             "applied_filters": applied_filters,
         }
 
-    if not question.strip():
-        raise ValueError("Question cannot be empty")
+    try:
+        question = validate_question(question)
+    except ValueError:
+        result = abstain("")
+        result["answer"] = REFUSAL
+        return result
 
     # if not user_id or not get_allowed_access_levels(role):
     #     return abstain(question)
     if not user_id or not get_allowed_access_levels(role):
-        print("Access denied before retrieval")
+        log_event("rag", "access_denied")
         return abstain(question)
 
     session_key = f"{user_id}:{session_id}" if session_id else None
-    chunks = hybrid_search(
+    chunks = safe_chunks(hybrid_reranked_search(
         question=expand_query(question),
         top_k=top_k,
         source_types=source_types,
@@ -189,18 +197,18 @@ def answer_question(
         department=department,
         effective_date=effective_date,
         version=version,
-    )
+    ))
 
     rewritten_query = question
     if chunks and session_key:
         rewritten_query = contextualize_query(question, session_key)
         if rewritten_query != question:
-            chunks = hybrid_search(
+            chunks = safe_chunks(hybrid_reranked_search(
                 question=expand_query(rewritten_query), top_k=top_k,
                 source_types=source_types, role=role,
                 department=department, effective_date=effective_date,
                 version=version,
-            )
+            ))
 
     if not chunks:
         result = abstain(rewritten_query)
@@ -209,7 +217,10 @@ def answer_question(
             pydantic_object=RAGAnswer
         )
 
-        chain = RAG_PROMPT | get_llm() | parser
+        llm = get_llm()
+        instructions = parser.get_format_instructions()
+        routed = route_context(question, chunks, instructions, llm.primary)
+        chain = RAG_PROMPT | llm | parser
 
         # response = chain.invoke({
         #     "question": question,
@@ -221,11 +232,13 @@ def answer_question(
             chain,
             {
                 "question": question,
-                "context": format_context(chunks),
-                "format_instructions": parser.get_format_instructions(),
+                "context": routed.context,
+                "format_instructions": instructions,
             },
         )
 
+        except ModelCapacityError:
+            raise
         except Exception:
              return {
             "answer": (
@@ -243,11 +256,11 @@ def answer_question(
 
         confidence = supported_citations(rewritten_query, response, chunks)
 
-        if response.abstained or not confidence:
+        if response.abstained or not confidence or is_prompt_injection(response.answer):
             result = abstain(rewritten_query, chunks)
         else:
             result = {
-                "answer": response.answer,
+                "answer": redact_text(response.answer),
                 "citations": list(confidence),
                 "citation_confidence": confidence,
                 "retrieved_chunks": [chunk for chunk in chunks if chunk["chunk_id"] in confidence],
@@ -263,4 +276,6 @@ def answer_question(
             result["answer"],
         )
 
+    log_event("rag", "answer_end", abstained=result["abstained"],
+              citation_count=len(result["citations"]), retrieved_count=len(chunks))
     return result

@@ -1,0 +1,6 @@
+Routing prompt
+For a motor insurance theft claim, what evidence does the procedure require? Is a police report mandatory? Please answer using the relevant policy or SOP passages and cite the supporting chunks.
+
+The office has several filing cabinets, and the blue cabinet is beside a window. A meeting room has twelve chairs and a whiteboard. Last week, a team discussed the layout of a training calendar, the order of folders on a shared drive, and whether old stationery should be recycled. Someone suggested changing the color of the reception signs. Another discussion covered lunch schedules, printer paper sizes, and the best way to label storage shelves. A spreadsheet contains dates for equipment maintenance, but those dates do not describe the theft claim. The building has two entrances, a bicycle rack, and a noticeboard with general announcements. A separate project is planning a staff workshop about presentation skills. Its agenda includes slide design, speaking practice, and room booking. These details are background and should not influence the claim answer.
+
+Please focus only on evidence needed for the theft claim. Identify any required report, documents, or verification steps. If the retrieved material does not establish a requirement, say so instead of guessing.

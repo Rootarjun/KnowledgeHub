@@ -1,37 +1,10 @@
 from functools import lru_cache
 
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.prompts import ChatPromptTemplate
+from knowledgehub.prompts.query_contextualization import CONTEXTUALIZE_PROMPT
 from knowledgehub.reliability.models import get_chat_model
 from knowledgehub.memory.session_store import get_messages
-
-
-CONTEXTUALIZE_PROMPT = ChatPromptTemplate.from_messages([
-    (
-        "system",
-        """
-Rewrite the latest question into a standalone retrieval query.
-
-Rules:
-1. Use conversation history only to resolve references.
-2. Preserve the meaning of the latest question.
-3. Do not answer the question.
-4. Do not invent facts.
-5. If the question is already standalone, return it unchanged.
-6. Return only the rewritten question.
-""",
-    ),
-    (
-        "human",
-        """
-Conversation history:
-{history}
-
-Latest question:
-{question}
-""",
-    ),
-])
+from knowledgehub.security.guardrails import redact_text, validate_question
 
 
 @lru_cache(maxsize=1)
@@ -65,8 +38,11 @@ def contextualize_query(
     )
 
     rewritten = chain.invoke({
-        "history": format_history(messages),
-        "question": question,
+        "history": redact_text(format_history(messages)),
+        "question": validate_question(question),
     })
 
-    return rewritten.strip() or question
+    try:
+        return validate_question(rewritten.strip())
+    except ValueError:
+        return question

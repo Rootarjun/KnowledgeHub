@@ -1,6 +1,8 @@
 from knowledgehub.schemas.specialists import CoordinatorFinding
+from knowledgehub.observability.logging_config import trace_agent
 
 
+@trace_agent("agent_coordinator")
 def coordinate_assessment(
     claim: dict,
     policy_result: dict,

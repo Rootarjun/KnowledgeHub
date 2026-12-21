@@ -350,11 +350,12 @@ def api_stream(endpoint, payload=None, show_tokens=False):
     draft = st.empty() if show_tokens else None
     text_so_far = ""
     result = None
+    router_trace = []
     try:
         with requests.post(
             f"{API_URL}{endpoint}", json=payload,
             auth=(st.session_state["username"], st.session_state["password"]),
-            timeout=(10, 60), stream=True,
+            timeout=(10, 240 if endpoint == "/knowledge/query/stream" else 60), stream=True,
         ) as response:
             response.raise_for_status()
             event_name = None
@@ -367,6 +368,9 @@ def api_stream(endpoint, payload=None, show_tokens=False):
                     data = json.loads(line[6:])
                     if event_name == "status":
                         stage.info(data["message"] + "…")
+                    elif event_name == "router":
+                        router_trace.append(data["message"])
+                        stage.info(data["message"])
                     elif event_name == "token" and draft is not None:
                         text_so_far += data["text"]
                         draft.markdown(text_so_far + " ▌")
@@ -383,6 +387,8 @@ def api_stream(endpoint, payload=None, show_tokens=False):
         stage.empty()
         if draft is not None:
             draft.empty()
+    if result is not None and router_trace:
+        result["router_trace"] = router_trace
     return result
 
 
@@ -484,6 +490,11 @@ def show_answer(result):
 
     st.subheader("Answer")
     st.write(result["answer"])
+
+    if result.get("router_trace"):
+        with st.expander("Routing and summarization"):
+            for step in result["router_trace"]:
+                st.write(step)
 
     if result.get("abstained"):
         st.warning("The system could not provide a grounded answer.")

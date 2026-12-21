@@ -8,12 +8,16 @@ from langchain_core.output_parsers import PydanticOutputParser
 from knowledgehub.graph.knowledge_graph import expand_query
 from knowledgehub.memory.contextualizer import contextualize_query
 from knowledgehub.memory.session_store import add_interaction
-from knowledgehub.rag.prompts import RAG_PROMPT
+from knowledgehub.prompts.rag_answer import RAG_PROMPT
 from knowledgehub.rag.service import (
     RAGAnswer, format_context, get_llm, question_terms, supported_citations,
 )
+from knowledgehub.reliability.models import ModelCapacityError
 from knowledgehub.retrieval.hybrid import hybrid_search
 from knowledgehub.security.filters import get_allowed_access_levels
+from knowledgehub.security.guardrails import REFUSAL, redact_text, safe_chunks, validate_question, is_prompt_injection
+from knowledgehub.router.context_router import iter_route_context
+from knowledgehub.observability.logging_config import log_event
 
 
 FALLBACK = "Insufficient evidence to answer this question."
@@ -83,6 +87,14 @@ def answer_question_stream(
             "rewritten_query": rewritten, "applied_filters": filters,
         }
 
+    try:
+        question = validate_question(question)
+    except ValueError:
+        result = fallback("")
+        result["answer"] = REFUSAL
+        yield "result", result
+        return
+
     if not user_id or not get_allowed_access_levels(role):
         yield "result", fallback(question)
         return
@@ -90,13 +102,14 @@ def answer_question_stream(
     session_key = f"{user_id}:{session_id}" if session_id else None
     rewritten = question
     yield "status", {"message": "Retrieving information"}
-    chunks = hybrid_search(
+    chunks = safe_chunks(hybrid_search(
         question=expand_query(question), top_k=top_k,
         source_types=source_types, role=role, department=department,
         effective_date=effective_date, version=version,
-    )
+    ))
     if not chunks:
         result = fallback(question)
+        log_event("rag", "answer_end", abstained=True, retrieved_count=0)
         if session_key:
             add_interaction(session_key, question, result["answer"])
         yield "result", result
@@ -107,11 +120,11 @@ def answer_question_stream(
         rewritten = contextualize_query(question, session_key)
         if rewritten != question:
             yield "status", {"message": "Retrieving information for the follow-up"}
-            chunks = hybrid_search(
+            chunks = safe_chunks(hybrid_search(
                 question=expand_query(rewritten), top_k=top_k,
                 source_types=source_types, role=role, department=department,
                 effective_date=effective_date, version=version,
-            )
+            ))
     terms = question_terms(rewritten)
     if not chunks or (terms and not any(
         terms & set(re.findall(r"[a-z0-9]+", chunk["text"].lower()))
@@ -123,22 +136,27 @@ def answer_question_stream(
         yield "result", result
         return
 
-    yield "status", {"message": "Writing an answer"}
     parser = PydanticOutputParser(pydantic_object=RAGAnswer)
+    llm = get_llm()
+    instructions = parser.get_format_instructions()
+    routed = None
+    for kind, value in iter_route_context(question, chunks, instructions, llm.primary):
+        if kind == "status":
+            yield "router", value
+        else:
+            routed = value
+    yield "status", {"message": "Writing an answer"}
     prompt = RAG_PROMPT.format_messages(
-        question=question, context=format_context(chunks),
-        format_instructions=parser.get_format_instructions(),
+        question=question, context=routed.context,
+        format_instructions=instructions,
     )
     raw = ""
-    shown = ""
     try:
-        for piece in get_llm().stream(prompt):
+        for piece in llm.stream(prompt):
             raw += message_text(piece.content)
-            current = partial_answer(raw)
-            if len(current) > len(shown):
-                for fragment in re.findall(r"\S+\s*|\s+", current[len(shown):]):
-                    yield "token", {"text": fragment}
-                shown = current
+            # Hold draft tokens until the complete response passes output checks.
+    except ModelCapacityError:
+        raise
     except Exception:
         result = fallback(rewritten)
         if session_key:
@@ -153,8 +171,8 @@ def answer_question_stream(
         confidence = {}
         response = None
 
-    result = fallback(rewritten) if not response or response.abstained or not confidence else {
-        "answer": response.answer,
+    result = fallback(rewritten) if not response or response.abstained or not confidence or is_prompt_injection(response.answer) else {
+        "answer": redact_text(response.answer),
         "citations": list(confidence),
         "citation_confidence": confidence,
         "retrieved_chunks": [chunk for chunk in chunks if chunk["chunk_id"] in confidence],
@@ -164,4 +182,9 @@ def answer_question_stream(
     }
     if session_key:
         add_interaction(session_key, question, result["answer"])
+    log_event("rag", "answer_end", abstained=result["abstained"],
+              citation_count=len(result["citations"]), retrieved_count=len(chunks))
+    if not result["abstained"]:
+        for fragment in re.findall(r"\S+\s*|\s+", result["answer"]):
+            yield "token", {"text": fragment}
     yield "result", result

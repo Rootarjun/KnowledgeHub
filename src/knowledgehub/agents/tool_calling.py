@@ -8,6 +8,14 @@ from langchain_core.tools import StructuredTool
 from pydantic import ValidationError
 
 from knowledgehub.reliability.models import get_chat_model
+from knowledgehub.prompts.claim_tool_calling import (
+    CLAIM_TOOL_SYSTEM_PROMPT,
+    CLAIM_DETAILS_TOOL_DESCRIPTION,
+    POLICY_COVERAGE_TOOL_DESCRIPTION,
+    REPAIR_ESTIMATE_TOOL_DESCRIPTION,
+)
+from knowledgehub.security.guardrails import REFUSAL, redact_text, sanitize_value, validate_question
+from knowledgehub.observability.logging_config import trace_agent, log_event
 from knowledgehub.observability.callbacks import get_callback_handler, emit_event
 from knowledgehub.reliability.resilience import run_with_recovery
 from knowledgehub.schemas.claims import (
@@ -29,32 +37,19 @@ TOOLS = [
     StructuredTool.from_function(
         func=get_claim_details,
         name="get_claim_details",
-        description=(
-            "Retrieve authoritative claim details. "
-            "Call this whenever a user asks about a claim ID, "
-            "claim status, incident, vehicle, or reported damage."
-        ),
+        description=CLAIM_DETAILS_TOOL_DESCRIPTION,
         args_schema=ClaimDetailsInput,
     ),
     StructuredTool.from_function(
         func=lookup_policy_coverage,
         name="lookup_policy_coverage",
-        description=(
-            "Check policy coverage using deterministic Python rules. "
-            "Call this when the user asks whether reported damage "
-            "is covered on an incident date. "
-            "Use the policy number and incident date from claim details."
-        ),
+        description=POLICY_COVERAGE_TOOL_DESCRIPTION,
         args_schema=PolicyCoverageInput,
     ),
     StructuredTool.from_function(
         func=calculate_repair_estimate,
         name="calculate_repair_estimate",
-        description=(
-            "Calculate an indicative repair estimate using the stored "
-            "rate card. Call when the user asks for repair cost estimates. "
-            "Use the damage type, vehicle type, and severity from claim details."
-        ),
+        description=REPAIR_ESTIMATE_TOOL_DESCRIPTION,
         args_schema=RepairEstimateInput,
     ),
 ]
@@ -118,6 +113,9 @@ def execute_tool(name: str, arguments: dict) -> dict:
         }
 
     finally:
+        log_event("tools", "tool_call", name=name, status=status,
+                  duration_ms=round((time.perf_counter() - start) * 1000, 2),
+                  error_type=error_code)
         logger.info(
             "tool=%s status=%s duration_ms=%.2f error_code=%s",
             name,
@@ -127,24 +125,16 @@ def execute_tool(name: str, arguments: dict) -> dict:
         )
 
 
+@trace_agent("agent_tool")
 def review_claim(question: str) -> dict:
+    try:
+        question = validate_question(question)
+    except ValueError:
+        return {"answer": REFUSAL, "tool_results": []}
     model = get_tool_model()
 
     messages = [
-        SystemMessage(
-            content=(
-                "You are a motor insurance claim assessment assistant. "
-                "Use the available tools for all claim facts, policy "
-                "coverage checks and repair calculations. "
-                "Never invent claim details, policy rules or repair prices. "
-                "When reviewing a claim, retrieve its details first. "
-                "Use those returned details for subsequent tool calls. "
-                "Explain the tool results accurately. "
-                "Coverage marked needs_review is not an approval. "
-                "All assessments are preliminary and require human review. "
-                "If a claim is not found, report CLAIM_NOT_FOUND and stop."
-            )
-        ),
+        SystemMessage(content=CLAIM_TOOL_SYSTEM_PROMPT),
         HumanMessage(content=question),
     ]
 
@@ -156,7 +146,7 @@ def review_claim(question: str) -> dict:
 
         if not response.tool_calls:
             return {
-                "answer": str(response.content),
+                "answer": redact_text(str(response.content)),
                 "tool_results": tool_results,
             }
 
@@ -166,14 +156,15 @@ def review_claim(question: str) -> dict:
                 arguments=call["args"],
             )
 
+            safe_result = sanitize_value(result)
             tool_results.append({
                 "tool": call["name"],
-                "result": result,
+                "result": safe_result,
             })
 
             messages.append(
                 ToolMessage(
-                    content=json.dumps(result, default=str),
+                    content=json.dumps(safe_result, default=str),
                     tool_call_id=call["id"],
                 )
             )
