@@ -1,34 +1,27 @@
-"""Privacy-conscious JSONL callbacks for models, tools, retrieval and graph nodes."""
+"""Privacy-conscious callbacks for models, tools, retrieval and graph nodes."""
 
-import json
 import logging
 import os
 import threading
 import time
 from contextvars import ContextVar
 from contextlib import contextmanager
-from datetime import datetime, timezone
 from functools import wraps
-from pathlib import Path
 from uuid import uuid4
 
 from langchain_core.callbacks import BaseCallbackHandler
+from knowledgehub.observability.logging_config import LOG_DIR, log_event
 
 
-LOG_PATH = Path(__file__).resolve().parents[3] / "logs" / "callbacks.jsonl"
-_write_lock = threading.Lock()
+LOG_PATH = LOG_DIR / "callbacks.log"
 _thread_id: ContextVar[str | None] = ContextVar("trace_thread_id", default=None)
 _evaluation_id: ContextVar[str | None] = ContextVar("evaluation_id", default=None)
 _logger = logging.getLogger(__name__)
 
 
 def emit_event(event: str, **fields) -> None:
-    """Append one metadata-only event; tracing failures never interrupt requests."""
-    record = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "event": event,
-        "pid": os.getpid(),
-    }
+    """Log one metadata-only event to its component file."""
+    record = {"pid": os.getpid()}
     thread_id = _thread_id.get()
     if thread_id:
         record["thread_id"] = thread_id
@@ -36,13 +29,25 @@ def emit_event(event: str, **fields) -> None:
     if evaluation_id:
         record["evaluation_id"] = evaluation_id
     record.update({key: value for key, value in fields.items() if value is not None})
-    try:
-        with _write_lock:
-            LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-            with LOG_PATH.open("a", encoding="utf-8") as log_file:
-                log_file.write(json.dumps(record, default=str, separators=(",", ":")) + "\n")
-    except OSError:
-        _logger.exception("Could not write observability event")
+    name = str(record.get("name", ""))
+    if event.startswith("llm_") or "gemini" in name or "groq" in name:
+        component = "llm"
+    elif "gemma" in name:
+        component = "router"
+    elif event.startswith("retriever_") or "retrieval" in name:
+        component = "rag"
+    elif event.startswith("tool_") or name.startswith("tool:"):
+        component = "tools"
+    elif event.startswith("node_"):
+        component = {
+            "policy_specialist": "agent_policy",
+            "evidence_specialist": "agent_evidence",
+            "assessment_coordinator": "agent_coordinator",
+        }.get(name, "callbacks")
+    else:
+        component = "callbacks"
+    log_event(component, event, level=logging.ERROR if "error" in event else logging.INFO,
+              **record)
 
 
 @contextmanager
@@ -60,6 +65,7 @@ class ObservabilityCallbackHandler(BaseCallbackHandler):
     def __init__(self):
         self._starts: dict[str, float] = {}
         self._tokens: dict[str, int] = {}
+        self._first_tokens: dict[str, float] = {}
         self._lock = threading.Lock()
 
     @staticmethod
@@ -83,10 +89,13 @@ class ObservabilityCallbackHandler(BaseCallbackHandler):
         with self._lock:
             started = self._starts.pop(run, None)
             tokens = self._tokens.pop(run, None)
+            first_token = self._first_tokens.pop(run, None)
         emit_event(f"{kind}_{'error' if error else 'end'}", run_id=run,
                    parent_run_id=str(parent_run_id) if parent_run_id else None,
                    duration_ms=round((time.perf_counter() - started) * 1000, 2) if started else None,
                    error_type=type(error).__name__ if error else None,
+                   ttft_ms=round((first_token - started) * 1000, 2)
+                   if kind == "llm" and first_token and started else None,
                    streamed_chunks=tokens if tokens else None, **fields)
 
     def on_chat_model_start(self, serialized, messages, *, run_id, parent_run_id=None, **kwargs):
@@ -99,6 +108,7 @@ class ObservabilityCallbackHandler(BaseCallbackHandler):
         with self._lock:
             run = str(run_id)
             self._tokens[run] = self._tokens.get(run, 0) + 1
+            self._first_tokens.setdefault(run, time.perf_counter())
 
     def on_llm_end(self, response, *, run_id, parent_run_id=None, **kwargs):
         usage = (getattr(response, "llm_output", None) or {}).get("token_usage") or {}
