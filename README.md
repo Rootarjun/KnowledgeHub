@@ -102,91 +102,158 @@ The preliminary assessment route runs the assessment graph through the coordinat
 
 If an older review was created before the workflow thread ID fix, run `python scripts/repair_review_threads.py` with `PYTHONPATH` set as above. The script reconnects pending reviews to their saved checkpoints. Reviews whose checkpoints are missing are marked `checkpoint_unavailable` and must be submitted again.
 
-## Setup
+## Run without Docker (Windows PowerShell)
 
-Run these commands from the repository root in PowerShell. Python 3.11 is recommended. Use the virtual environment's `python.exe` for installation and scripts; a relocated virtual environment can leave `pip.exe` pointing to its old path.
+Run all commands from the repository root. Install Python 3.11 first. Create
+`.env` once, then edit it: set `GOOGLE_API_KEY` and choose private
+`OFFICER_PASSWORD` and `REVIEWER_PASSWORD` values. `GROQ_API_KEY` is optional
+for the chat fallback. Keep `.env` private.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m spacy download en_core_web_sm
-Copy-Item .env.example .env
-```
-
-Edit `.env` before initializing the databases. Set `GOOGLE_API_KEY` for document embeddings and Gemini. Set `GROQ_API_KEY` if you want model fallback or to run the Groq-judged generation evaluation. Choose private values for `OFFICER_PASSWORD` and `REVIEWER_PASSWORD`; the example values are placeholders. `GROQ_MODEL` defaults to `openai/gpt-oss-120b`.
-
-Initialize the claims and account databases, then index the bundled policy and procedure documents:
-
-```powershell
-$env:PYTHONPATH = "src;."
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+$env:PYTHONPATH = 'src;.'
 .\.venv\Scripts\python.exe scripts/migrate_claims_to_sqlite.py
 .\.venv\Scripts\python.exe scripts/migrate_users_to_sqlite.py
 .\.venv\Scripts\python.exe scripts/ingest_all.py
 ```
 
-The claims migration imports policies first and enforces the claim's policy-number foreign key. The user migration creates `storage/auth/users.sqlite` and imports the officer and reviewer accounts from `.env` with hashed passwords. It also imports an optional user account if you add `USER_USERNAME` and `USER_PASSWORD`. Later changes to those `.env` credentials do not change existing SQLite accounts. New claim submitters can instead register in the frontend.
+The claims migration imports policies and claims into
+`data/synthetic_db/claims.sqlite`; the user migration creates
+`storage/auth/users.sqlite` and imports the initial officer and reviewer.
+Ingestion calls Google embeddings and creates `storage/chroma_db`. Run these
+scripts on first setup. Reindex when the source documents change. If you
+already have populated databases and an index, preserve them and skip the
+migrations and ingestion. Changing a staff password in `.env` later does not
+update an existing SQLite account. Claim submitters can register in the UI.
 
-Indexing creates `storage/chroma_db` and calls the configured Google embedding model. It requires network access. Run it again when source documents change. The bundled JSON files are migration inputs for claims and policies; the application reads their SQLite records after initialization. Coverage rules and repair rates remain in JSON.
-
-Generated databases, indexes, logs, reports, and `.env` are ignored by Git. Keep `.env` private.
-
-## Run the application
-
-Open two PowerShell terminals at the repository root. Set `PYTHONPATH` separately in each terminal.
-
-Terminal 1 starts the FastAPI backend:
+Start three terminals at the repository root:
 
 ```powershell
-$env:PYTHONPATH = "src;."
-.\.venv\Scripts\python.exe -m uvicorn knowledgehub.api.main:app --reload --host 127.0.0.1 --port 8000
+# Terminal 1: API
+$env:PYTHONPATH = 'src;.'
+.\.venv\Scripts\python.exe -m uvicorn knowledgehub.api.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2: application UI
+.\.venv\Scripts\python.exe -m streamlit run frontend/app.py --server.port 8501
+
+# Terminal 3: monitoring UI
+.\.venv\Scripts\python.exe -m streamlit run monitoring/dashboard.py --server.port 8502
 ```
 
-Terminal 2 starts the Streamlit frontend:
+Open `http://localhost:8501` for the application, `http://localhost:8502`
+for monitoring, and `http://localhost:8000/docs` for API documentation.
+The UI and API must share access to the local SQLite files. Stop each terminal
+with `Ctrl+C`. If Python cannot import `knowledgehub`, set `PYTHONPATH=src;.`
+in the API terminal. If a moved virtual environment has a broken `pip.exe`,
+recreate `.venv` and use `python.exe -m pip`.
+
+## Run with Docker Compose
+
+Docker Desktop runs four containers: Nginx, FastAPI, the application UI, and
+the monitoring UI. Only Nginx publishes port 80. It serves the application at
+`http://localhost/chat/`, protected monitoring at
+`http://localhost/monitor/`, and API docs at
+`http://localhost/api/docs`. The backend, frontend, and dashboard ports remain
+on the Docker network. See [nginx/README.md](nginx/README.md) for proxy paths,
+monitoring password creation, Azure notes, and troubleshooting.
+
+Both Docker methods below need these files **on the host**: `.env`,
+`nginx/nginx.conf`, `nginx/monitor.htpasswd`, `data/`, and `storage/`. The
+Compose file bind-mounts the databases, Chroma index, and logs; they are not
+stored inside the images. Copy existing data to a new host before starting if
+you want to retain claims, users, reviews, and the index. On a fresh host,
+initialize them with the commands below. Create `.env` from `.env.example`
+only if it does not already exist, and edit the API keys and staff passwords.
+Create `nginx/monitor.htpasswd` using the commands in the Nginx guide before
+starting the full stack.
+
+### Option A: build images locally
+
+From the repository root in PowerShell:
 
 ```powershell
-$env:PYTHONPATH = "src;."
-.\.venv\Scripts\python.exe -m streamlit run frontend/app.py
-```
-
-Open `http://localhost:8501`. Sign in as the officer or reviewer using the credentials imported by `migrate_users_to_sqlite.py`, or use **Register** to create a claim-submitting user. Registration cannot create officer or reviewer accounts. The API is at `http://127.0.0.1:8000`, and its interactive documentation is at `http://127.0.0.1:8000/docs`. Set `API_BASE_URL` in the frontend terminal if the API uses another address. The claim dropdown reads SQLite locally, so run Streamlit on the same machine as the databases.
-
-If the API reports `No module named knowledgehub`, set `$env:PYTHONPATH = "src;."` in that terminal. If `pip.exe` reports a launcher error after moving the project, recreate `.venv` and use `.\.venv\Scripts\python.exe -m pip` as above.
-
-## Docker Compose
-
-Nginx is the only service exposed to the host on port 80. It routes `/chat/`
-to the Streamlit application, `/monitor/` to the protected dashboard, and
-`/api/` to FastAPI. The three application ports stay on the Docker network.
-See [nginx/README.md](nginx/README.md) for monitoring password creation,
-proxy details, verification commands, Azure deployment, and troubleshooting.
-Copy `.env.example` to `.env` and set the API keys and initial staff passwords.
-On first setup, initialize the SQLite files and Chroma index using the selected
-migration and ingestion scripts in the API image:
-
-```powershell
-Copy-Item .env.example .env
 docker compose build
+# First setup only, if the databases and index do not exist:
 docker compose run --rm backend python scripts/migrate_claims_to_sqlite.py
 docker compose run --rm backend python scripts/migrate_users_to_sqlite.py
 docker compose run --rm backend python scripts/ingest_all.py
+docker compose up -d
+docker compose ps
+docker compose exec nginx nginx -t
 ```
 
-Create `nginx/monitor.htpasswd` as described in the Nginx guide, then start
-the stack:
+Run `docker compose up -d --build` after changing application code or a
+Dockerfile. The build needs internet access to install Python dependencies and
+the spaCy model. Database and index files stay in the host directories.
+
+To publish locally built images for Option B, log in to Docker Hub, substitute
+your account name and version, then push all three project images. The public
+Nginx image does not need to be pushed:
 
 ```powershell
-docker compose up -d
+$DockerUser = 'YOUR_DOCKERHUB_USERNAME'
+$Tag = 'v1'
+docker login
+docker tag knowledgehub-backend:latest "${DockerUser}/knowledgehub-backend:${Tag}"
+docker tag knowledgehub-frontend:latest "${DockerUser}/knowledgehub-frontend:${Tag}"
+docker tag knowledgehub-monitoring:latest "${DockerUser}/knowledgehub-monitoring:${Tag}"
+docker push "${DockerUser}/knowledgehub-backend:${Tag}"
+docker push "${DockerUser}/knowledgehub-frontend:${Tag}"
+docker push "${DockerUser}/knowledgehub-monitoring:${Tag}"
 ```
 
-Open `http://localhost/chat/` for the application, `http://localhost/monitor/`
-for monitoring, and `http://localhost/api/docs` for the API. Existing local
-`data/` and `storage/` directories are mounted into the backend, so databases
-and indexes survive container rebuilds. The frontend mounts only the claims
-and reviews databases for its claim selector. The dashboard reads the backend's
-shared `logs/` directory. Database files, logs, and `.env` are not baked into
-the images. The backend image includes only the workflow script needed at
-runtime plus the migration and ingestion scripts; evaluation, artifacts,
-notebooks, stress tests, and tests are excluded from the build context.
+### Option B: pull prebuilt images from Docker Hub
+
+Copy `docker-compose.yml`, `docker-compose.pull.yml`, `nginx/nginx.conf`,
+`.env`, `nginx/monitor.htpasswd`, `data/`, and `storage/` to the new host.
+The images contain application code and the required migration scripts, so
+the source tree is unnecessary for this method. Set the Docker Hub account
+and image tag used when the three project images were pushed:
+
+```powershell
+$env:DOCKERHUB_USER = 'YOUR_DOCKERHUB_USERNAME'
+$env:IMAGE_TAG = 'v1'
+docker login  # Needed for private repositories
+docker compose -f docker-compose.yml -f docker-compose.pull.yml pull
+# First setup only, if the databases and index do not exist:
+docker compose -f docker-compose.yml -f docker-compose.pull.yml run --rm backend python scripts/migrate_claims_to_sqlite.py
+docker compose -f docker-compose.yml -f docker-compose.pull.yml run --rm backend python scripts/migrate_users_to_sqlite.py
+docker compose -f docker-compose.yml -f docker-compose.pull.yml run --rm backend python scripts/ingest_all.py
+docker compose -f docker-compose.yml -f docker-compose.pull.yml up -d --no-build
+docker compose -f docker-compose.yml -f docker-compose.pull.yml ps
+```
+
+The override maps the three project services to
+`DOCKERHUB_USER/knowledgehub-{backend,frontend,monitoring}:IMAGE_TAG`.
+Nginx uses the public `nginx:1.27-alpine` image. For an update, change
+`IMAGE_TAG`, run the same `pull` command, then run `up -d --no-build`.
+The host needs Docker and Compose but does not need Python or a local build
+when you copy an existing monitoring password file. If creating that file on
+the new host, follow the password creation steps in the Nginx guide.
+
+### Check and stop the Docker stack
+
+```powershell
+docker compose ps
+docker compose logs --tail 100 nginx backend frontend monitoring
+curl.exe -I http://localhost/chat/
+curl.exe -I http://localhost/api/docs
+curl.exe -I http://localhost/monitor/  # 401 without the monitoring password
+docker compose stop  # Stop; use docker compose start to resume
+docker compose down  # Remove containers; host-mounted data remains
+```
+
+For the pulled stack, add `-f docker-compose.yml -f docker-compose.pull.yml`
+to each `docker compose` command. Use `docker compose exec nginx nginx -t`
+to check proxy syntax. If a page returns 502, inspect `docker compose ps` and
+the corresponding service logs. If the monitoring password is rejected,
+regenerate `nginx/monitor.htpasswd` and reload Nginx. Docker status and
+health checks establish startup, while authenticated claim and knowledge
+queries verify the full application workflow.
 
 ## Optional fallback and evaluation
 
@@ -289,7 +356,9 @@ The Streamlit interface uses the streaming routes. They send server-sent events 
 | `API_BASE_URL` | Optional frontend override for the API address |
 | `EVALUATION_GROQ_MODEL` | Optional generation-judge model override; defaults to `openai/gpt-oss-20b` |
 
-Generated ChromaDB files, workflow, review, and user SQLite databases, Python caches, and `.env` are ignored by Git. The claims SQLite database, source documents, and synthetic JSON source records are kept under `data/`.
+Keep `.env`, account databases, review databases, and generated indexes private
+when copying or publishing the project. The claims SQLite database, source
+documents, and synthetic JSON source records are kept under `data/`.
 
 ## Current limitations
 

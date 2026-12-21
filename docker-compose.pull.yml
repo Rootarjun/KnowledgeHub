@@ -1,0 +1,7 @@
+services:
+  backend:
+    image: ${DOCKERHUB_USER}/knowledgehub-backend:${IMAGE_TAG:-v1}
+  frontend:
+    image: ${DOCKERHUB_USER}/knowledgehub-frontend:${IMAGE_TAG:-v1}
+  monitoring:
+    image: ${DOCKERHUB_USER}/knowledgehub-monitoring:${IMAGE_TAG:-v1}
