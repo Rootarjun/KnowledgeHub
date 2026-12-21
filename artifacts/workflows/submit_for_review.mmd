@@ -1,0 +1,46 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_claim(load_claim)
+	check_policy(check_policy)
+	retrieve_evidence(retrieve_evidence)
+	calculate_estimate(calculate_estimate)
+	prepare_assessment(prepare_assessment)
+	policy_specialist(policy_specialist)
+	evidence_specialist(evidence_specialist)
+	assessment_coordinator(assessment_coordinator)
+	create_review_request(create_review_request)
+	await_human_review(await_human_review)
+	apply_review_decision(apply_review_decision)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_claim;
+	assessment_coordinator --> create_review_request;
+	await_human_review --> apply_review_decision;
+	calculate_estimate -. &nbsp;error&nbsp; .-> __end__;
+	calculate_estimate -. &nbsp;continue&nbsp; .-> prepare_assessment;
+	check_policy -. &nbsp;error&nbsp; .-> __end__;
+	check_policy -. &nbsp;continue&nbsp; .-> retrieve_evidence;
+	create_review_request --> await_human_review;
+	evidence_specialist -. &nbsp;error&nbsp; .-> __end__;
+	evidence_specialist -.-> assessment_coordinator;
+	evidence_specialist -.-> policy_specialist;
+	load_claim -. &nbsp;error&nbsp; .-> __end__;
+	load_claim -. &nbsp;continue&nbsp; .-> check_policy;
+	policy_specialist -. &nbsp;error&nbsp; .-> __end__;
+	policy_specialist -.-> assessment_coordinator;
+	policy_specialist -.-> evidence_specialist;
+	prepare_assessment -. &nbsp;error&nbsp; .-> __end__;
+	prepare_assessment -.-> assessment_coordinator;
+	prepare_assessment -.-> evidence_specialist;
+	prepare_assessment -.-> policy_specialist;
+	retrieve_evidence --> calculate_estimate;
+	apply_review_decision --> __end__;
+	evidence_specialist -.-> evidence_specialist;
+	policy_specialist -.-> policy_specialist;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
