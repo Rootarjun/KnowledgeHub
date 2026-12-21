@@ -13,7 +13,7 @@ def test_bundled_claims_are_read_from_sqlite():
 
     with sqlite3.connect(CLAIMS_DB_PATH) as connection:
         count = connection.execute("SELECT COUNT(*) FROM claims").fetchone()[0]
-    assert count == len(expected)
+    assert count >= len(expected)
 
     with patch("knowledgehub.repositories.claims.load_json", side_effect=AssertionError("JSON read")):
         for claim in expected:

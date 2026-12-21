@@ -1,6 +1,8 @@
 """Gemini chat with optional Groq fallback."""
 
 from collections.abc import Iterator
+from contextlib import contextmanager
+from threading import BoundedSemaphore
 
 from langchain_core.runnables import Runnable
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -10,24 +12,44 @@ from knowledgehub.observability.callbacks import get_callback_handler
 from knowledgehub.reliability.resilience import run_with_recovery, stream_with_recovery
 
 
+MAX_ACTIVE_LLM_CALLS = 10
+_model_slots = BoundedSemaphore(MAX_ACTIVE_LLM_CALLS)
+
+
+class ModelCapacityError(RuntimeError):
+    """All chat-model slots are occupied; callers should retry later."""
+
+
+@contextmanager
+def model_slot():
+    if not _model_slots.acquire(blocking=False):
+        raise ModelCapacityError("All 10 chat-model slots are busy")
+    try:
+        yield
+    finally:
+        _model_slots.release()
+
+
 class ResilientChatModel(Runnable):
     def __init__(self, primary, fallback=None):
         self.primary = primary
         self.fallback = fallback
 
     def invoke(self, input, config=None, **kwargs):
-        return run_with_recovery(
-            lambda: self.primary.invoke(input, config=config, **kwargs),
-            (lambda: self.fallback.invoke(input, config=config, **kwargs)) if self.fallback else None,
-            name="gemini-chat",
-        )
+        with model_slot():
+            return run_with_recovery(
+                lambda: self.primary.invoke(input, config=config, **kwargs),
+                (lambda: self.fallback.invoke(input, config=config, **kwargs)) if self.fallback else None,
+                name="gemini-chat",
+            )
 
     def stream(self, input, config=None, **kwargs) -> Iterator:
-        return stream_with_recovery(
-            lambda: self.primary.stream(input, config=config, **kwargs),
-            (lambda: self.fallback.stream(input, config=config, **kwargs)) if self.fallback else None,
-            name="gemini-chat",
-        )
+        with model_slot():
+            yield from stream_with_recovery(
+                lambda: self.primary.stream(input, config=config, **kwargs),
+                (lambda: self.fallback.stream(input, config=config, **kwargs)) if self.fallback else None,
+                name="gemini-chat",
+            )
 
     def bind_tools(self, tools):
         return ResilientChatModel(

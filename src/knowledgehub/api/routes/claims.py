@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends
 import logging
+import time
 
 from knowledgehub.api.auth import get_current_user, get_claim_submitter, get_staff_user
 from knowledgehub.repositories.claims import create_claim
@@ -10,9 +11,11 @@ from uuid import uuid4
 from knowledgehub.workflows.graph import get_workflow
 from knowledgehub.workflows.state import create_initial_state
 from knowledgehub.services.reviews import get_review_request
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from knowledgehub.api.sse import event
+from knowledgehub.api.rate_limit import AI_REQUEST_LIMIT, limiter
+from knowledgehub.observability.logging_config import log_event
 from knowledgehub.services.reviews import (
     get_connection,
     initialize_review_db,
@@ -47,6 +50,8 @@ def stream_claim_workflow(claim_id: str, user: dict, for_review: bool):
     config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 20}
 
     def events():
+        started = time.perf_counter()
+        status = "success"
         try:
             yield event("status", {"message": "Starting claim workflow"})
             yield event("status", {"message": "Executing claim lookup tool"})
@@ -62,6 +67,7 @@ def stream_claim_workflow(claim_id: str, user: dict, for_review: bool):
                 final_state = workflow.get_state(config).values
 
             if final_state.get("errors"):
+                status = "error"
                 yield event("result", {
                     "claim_id": claim_id, "status": "error",
                     "errors": final_state["errors"], "trace": trace,
@@ -71,6 +77,7 @@ def stream_claim_workflow(claim_id: str, user: dict, for_review: bool):
             if for_review:
                 review_id = final_state.get("review_id")
                 if not review_id:
+                    status = "error"
                     yield event("error", {"message": "Workflow did not create a review request."})
                     return
                 review = get_review_request(review_id)
@@ -97,26 +104,35 @@ def stream_claim_workflow(claim_id: str, user: dict, for_review: bool):
                     "trace": trace,
                 }
             yield event("result", result)
-        except Exception:
-            logger.exception("Claim stream failed")
+        except Exception as error:
+            status = "error"
+            log_event("backend", "claim_stream_error", level=logging.ERROR,
+                      error_type=type(error).__name__)
             yield event("error", {"message": "The claim workflow could not be completed. Please try again."})
+        finally:
+            log_event("backend", "stream_end", route="/claims/workflow/stream",
+                      status=status, duration_ms=round((time.perf_counter() - started) * 1000, 2))
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @router.post("/{claim_id}/preliminary-assessment/stream")
-def preliminary_assessment_stream(claim_id: str, user: dict = Depends(get_staff_user)):
+@limiter.shared_limit(AI_REQUEST_LIMIT, scope="ai_requests")
+def preliminary_assessment_stream(request: Request, claim_id: str, user: dict = Depends(get_staff_user)):
     return stream_claim_workflow(claim_id, user, for_review=False)
 
 
 @router.post("/{claim_id}/submit-for-review/stream")
-def submit_for_review_stream(claim_id: str, user: dict = Depends(get_staff_user)):
+@limiter.shared_limit(AI_REQUEST_LIMIT, scope="ai_requests")
+def submit_for_review_stream(request: Request, claim_id: str, user: dict = Depends(get_staff_user)):
     return stream_claim_workflow(claim_id, user, for_review=True)
 
 
 @router.post("/{claim_id}/preliminary-assessment")
+@limiter.shared_limit(AI_REQUEST_LIMIT, scope="ai_requests")
 def preliminary_assessment(
+    request: Request,
     claim_id: str,
     user: dict = Depends(get_staff_user),
 ):
@@ -157,7 +173,9 @@ def create_claim_route(
 
 
 @router.post("/{claim_id}/submit-for-review")
+@limiter.shared_limit(AI_REQUEST_LIMIT, scope="ai_requests")
 def submit_for_review(
+    request: Request,
     claim_id: str,
     user: dict = Depends(get_current_user),
 ):

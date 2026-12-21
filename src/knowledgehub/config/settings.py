@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     collection_name: str = "knowledgehub_claims"
     chunk_size: int = 900
     chunk_overlap: int = 100
+    compression_model: str = "gemma-4-26b-a4b-it"
+    qa_prompt_token_threshold: int = 6000
     # app_user_id: str = ""
     # app_user_role: str =""
 

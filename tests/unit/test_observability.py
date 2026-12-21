@@ -1,9 +1,6 @@
 """Manual or unittest smoke checks for metadata-only tracing."""
 
-import json
-import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -16,17 +13,14 @@ from knowledgehub.reliability.resilience import run_with_recovery
 
 class ObservabilityTests(unittest.TestCase):
     def setUp(self):
-        self.directory = tempfile.TemporaryDirectory()
-        self.path = Path(self.directory.name) / "callbacks.jsonl"
-        self.path_patch = patch.object(callbacks, "LOG_PATH", self.path)
-        self.path_patch.start()
+        self.log_patch = patch.object(callbacks, "log_event")
+        self.logged = self.log_patch.start()
 
     def tearDown(self):
-        self.path_patch.stop()
-        self.directory.cleanup()
+        self.log_patch.stop()
 
     def events(self):
-        return [json.loads(line) for line in self.path.read_text(encoding="utf-8").splitlines()]
+        return [{"event": call.args[1], **call.kwargs} for call in self.logged.call_args_list]
 
     def test_llm_lifecycle_and_payload_redaction(self):
         handler = callbacks.ObservabilityCallbackHandler()
@@ -41,8 +35,8 @@ class ObservabilityTests(unittest.TestCase):
                          ["llm_start", "llm_end", "llm_start", "llm_error"])
         self.assertEqual(records[-1]["error_type"], "ValueError")
         self.assertEqual(records[1]["streamed_chunks"], 1)
-        self.assertNotIn("private", self.path.read_text(encoding="utf-8"))
-        self.assertNotIn("secret", self.path.read_text(encoding="utf-8"))
+        self.assertNotIn("private", str(self.logged.call_args_list))
+        self.assertNotIn("secret", str(self.logged.call_args_list))
 
     def test_tool_retriever_and_chain_callbacks(self):
         handler = callbacks.ObservabilityCallbackHandler()
@@ -57,8 +51,8 @@ class ObservabilityTests(unittest.TestCase):
             start({"name": kind}, "private input", run_id=failure_id)
             error(RuntimeError("secret"), run_id=failure_id)
         self.assertEqual(len(self.events()), 12)
-        self.assertNotIn("private", self.path.read_text(encoding="utf-8"))
-        self.assertNotIn("secret", self.path.read_text(encoding="utf-8"))
+        self.assertNotIn("private", str(self.logged.call_args_list))
+        self.assertNotIn("secret", str(self.logged.call_args_list))
 
     def test_custom_retrieval_and_node_success_and_failure(self):
         self.assertEqual(callbacks.trace_retrieval("hybrid", lambda: [1, 2]), [1, 2])
@@ -92,7 +86,7 @@ class ObservabilityTests(unittest.TestCase):
                          "fallback")
         event_names = [record["event"] for record in self.events()]
         self.assertEqual(event_names, ["call_error", "fallback_start", "fallback_success"])
-        self.assertNotIn("private provider detail", self.path.read_text(encoding="utf-8"))
+        self.assertNotIn("private provider detail", str(self.logged.call_args_list))
 
 
 if __name__ == "__main__":

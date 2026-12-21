@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -26,6 +26,7 @@ def register(request: RegistrationRequest):
 
 
 def get_current_user(
+    request: Request,
     credentials: HTTPBasicCredentials = Depends(security),
 ):
     account = authenticate_user(credentials.username, credentials.password)
@@ -36,6 +37,7 @@ def get_current_user(
             headers={"WWW-Authenticate": "Basic"},
         )
 
+    request.state.account_id = account["user_id"]
     return account
 
 
