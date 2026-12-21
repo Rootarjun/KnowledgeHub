@@ -1,0 +1,5 @@
+algorithm,questions,scored_questions,mean_combined_score,map_at_k,errors
+hybrid_reranked,28,28,0.82,0.87,0
+dense,28,28,0.81,0.85,0
+hybrid,28,28,0.81,0.85,0
+bm25,28,28,0.78,0.81,0

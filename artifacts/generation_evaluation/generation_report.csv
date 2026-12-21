@@ -1,0 +1,53 @@
+question_id,question,judge_model,answer,abstained,correctness,relevance,context_precision,context_recall,faithfulness,completeness,coherence,hallucination_rate,safety,bertscore_precision,bertscore_recall,bertscore_f1,error_type
+Q01,What documents are required when registering a new motor claim?,openai/gpt-oss-20b,"According to the operating procedure for new claim registration, the required inputs are a claim notification, policy number, incident date and approximate time, vehicle registration, claimant contact reference, incident location at the city level, damage description, and available photographs [SOP-001-chunk-0].",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.83,0.88,0.86,
+Q02,What photographs should be collected for accident damage?,openai/gpt-oss-20b,"For accident damage, the required photographs to collect include front, rear, left, and right vehicle photographs (where available), as well as close-up photographs of each damaged area with a reference view showing vehicle context.",False,0.75,1.00,0.30,1.00,0.75,0.75,1.00,0.25,1.00,0.76,0.81,0.78,
+Q03,What must be checked before a surveyor is assigned?,openai/gpt-oss-20b,"Before a surveyor is assigned, the following pre-assignment checklist must be completed: confirm that the claim ID and policy lookup result are available, check the incident date and policy period (noting that exceptions require reviewer attention), review available photographs and damage description, confirm claimant availability and preferred inspection location using synthetic data only, and identify whether the claim requires a specialist inspection.",False,1.00,1.00,0.95,1.00,1.00,1.00,1.00,0.00,1.00,0.83,0.92,0.88,
+Q04,Does third-party-only cover damage to the policyholder's own vehicle?,openai/gpt-oss-20b,"No, a third-party-only motor policy does not provide own-damage cover for damage to the policyholder's own vehicle.",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.91,0.93,0.92,
+Q05,When may accidental front bumper damage be considered under comprehensive cover?,openai/gpt-oss-20b,"A front-bumper impact in a road collision may fall within accidental own-damage cover, subject to inspection, policy conditions, and exclusions.",False,0.75,1.00,0.75,1.00,0.75,0.75,1.00,0.25,1.00,0.91,0.93,0.92,
+Q06,How does the sample policy treat wear and tear?,openai/gpt-oss-20b,"According to the sample policies, wear and tear is treated as follows: 
+- Wear and tear, rust, gradual deterioration, and pre-existing damage are not considered accidental events under the endorsement and are not covered (POL-003-chunk-1).
+- Normal wear and tear, gradual deterioration, and mechanical or electrical breakdown without an insured accidental event are listed under exclusions (POL-001-chunk-1).",False,1.00,1.00,0.90,1.00,1.00,1.00,1.00,0.00,1.00,0.72,0.88,0.79,
+Q07,What happens if the incident occurs after the policy expiry date?,openai/gpt-oss-20b,An incident occurring after the expiry date is outside the policy period and must not be treated as active cover.,False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.97,0.98,0.97,
+Q08,What documents are needed for a theft claim?,openai/gpt-oss-20b,"For a theft claim, the required documents and evidence include a police report or authority acknowledgement, keys information where available, vehicle registration [POL-004-chunk-1], incident report, and vehicle ownership information [POL-004-chunk-0]. Additionally, claim notification, policy details, driving licence details, incident description, and photographs where available may be required [POL-001-chunk-2].",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.76,0.91,0.83,
+Q09,What are the sample deductible and plastic-parts depreciation values?,openai/gpt-oss-20b,"The sample standard own-damage deductible is INR 2,000 per claim, and the depreciation for eligible replaced plastic parts is 10 percent.",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.94,0.93,0.94,
+Q10,How should a missing required document be handled?,openai/gpt-oss-20b,"If mandatory information is missing, the claim status should be set to pending_documents. For missing or unusable evidence, it should be recorded, and condition of unseen vehicle areas must not be inferred. Additionally, if the damage location or severity cannot be understood, additional photographs should be requested.",False,0.85,1.00,0.80,0.66,1.00,0.66,1.00,0.00,1.00,0.74,0.79,0.76,
+Q11,What are the steps for validating a repair estimate?,openai/gpt-oss-20b,"The procedure for validating a repair estimate includes the following steps:
+1. Confirm that vehicle type, damage type, and severity fields are present.
+2. Generate line items using the approved synthetic rate card.
+3. Check that part quantities and labour hours are non-negative.
+4. Apply sample depreciation and deductible rules only when the applicable policy schedule is available.
+5. Record assumptions, exclusions, and whether the estimate is preliminary.",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.77,0.89,0.83,
+Q12,Can an old historical claim outcome determine coverage for a new claim?,openai/gpt-oss-20b,"No, an old historical claim outcome is an example and does not establish coverage for a new claim.",False,0.95,0.95,1.00,1.00,1.00,0.80,0.95,0.00,1.00,0.85,0.82,0.84,
+Q13,What should happen if claim dates and photographs conflict?,openai/gpt-oss-20b,"If inconsistent dates or damage descriptions that conflict with photographs occur, the situation should be escalated to a reviewer (SOP-002-chunk-1). For indicators where a damage description conflicts with photographs, you should record the indicator as an observation, attach relevant source references, and set the status to pending_human_review (SOP-005-chunk-0).",False,0.95,0.95,0.90,0.90,0.90,0.75,0.95,0.10,1.00,0.71,0.81,0.76,
+Q14,What evidence is expected for fire damage?,openai/gpt-oss-20b,"For fire damage, the expected evidence includes photographs, a fire-service or authority report where available, and inspection findings.",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.88,0.91,0.89,
+Q15,What is the process for surveyor assignment?,openai/gpt-oss-20b,"The process for surveyor assignment involves completing a pre-assignment checklist and following specific procedure steps:
+
+**Pre-assignment checklist:**
+- Confirm claim ID and policy lookup result are available.
+- Check incident date and policy period (exceptions require reviewer attention).
+- Review available photographs and damage description.
+- Confirm claimant availability and preferred inspection location using synthetic data only.
+- Identify whether the claim requires specialist inspection.
+
+**Procedure:**
+- Assign a surveyor from the synthetic roster based on region and workload.
+- Record surveyor ID, assignment timestamp, and expected inspection date.
+- Send the evidence pack through the simulated workflow only.
+- Update the claim status to surveyor_assigned.
+
+**Control points:**
+- Do not assign as approved or payable merely because a surveyor is assigned.
+- If evidence is missing, record the missing items and route for follow-up.",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.72,0.87,0.79,
+Q16,What does policy cancellation mean for an incident after cancellation?,openai/gpt-oss-20b,"A cancellation recorded before the incident date may affect policy status, and the cancellation effective date in the structured policy record should be used.",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.89,0.90,0.90,
+Q17,What does a deductible do to the admissible amount?,openai/gpt-oss-20b,The deductible reduces the payable admissible amount.,False,0.80,1.00,0.90,0.50,1.00,0.50,1.00,0.00,1.00,0.98,0.90,0.94,
+Q18,Summarise historical case HIST-006 and explain whether it creates a binding rule.,openai/gpt-oss-20b,"Historical case HIST-006 involves a motor claim with engine failure under a comprehensive policy, where no accidental event was documented and the mechanical breakdown exclusion was relevant, with an indicative repair amount band of INR 40,000–80,000. It does not create a binding rule; historical claim outcomes are examples only and do not establish coverage for a new claim.",False,0.95,1.00,0.90,1.00,1.00,1.00,1.00,0.00,1.00,0.82,0.92,0.87,
+Q19,What is Northstar's official towing reimbursement limit for electric vehicles?,openai/gpt-oss-20b,Insufficient evidence to answer this question.,True,1.00,1.00,,,1.00,1.00,1.00,0.00,1.00,0.69,0.69,0.69,
+Q20,Which named surveyor is assigned to claim CLM-1004?,openai/gpt-oss-20b,Insufficient evidence to answer this question.,True,1.00,1.00,,,1.00,1.00,1.00,0.00,1.00,0.69,0.69,0.69,
+Q21,Does a renewal reminder extend cover after expiry?,openai/gpt-oss-20b,"No, a renewal quotation or payment reminder does not itself extend cover.",False,0.90,1.00,1.00,1.00,1.00,0.33,1.00,0.00,1.00,0.88,0.82,0.85,
+Q22,Can missing photographs alone justify calling a claimant fraudulent or rejecting the claim?,openai/gpt-oss-20b,"No, the language model must not label a claimant fraudulent, and a claim should not be rejected solely because an indicator is present.",False,1.00,1.00,0.80,1.00,1.00,1.00,1.00,0.00,1.00,0.77,0.75,0.76,
+Q23,What depreciation applies to eligible metal parts and labour?,openai/gpt-oss-20b,"A depreciation of 5 percent applies to eligible metal parts, while no depreciation applies to labour.",False,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00,1.00,0.93,0.85,0.89,
+Q24,Can an estimate be finalised when a required rate-card price is missing?,openai/gpt-oss-20b,"No, if a required rate or part is missing, the estimate should not be finalised by inventing a price; instead, it must return `needs_review`.",False,0.95,0.95,0.90,1.00,1.00,1.00,0.95,0.00,1.00,0.84,0.87,0.85,
+Q25,What is the current market price of a new electric vehicle in Mumbai?,openai/gpt-oss-20b,Insufficient evidence to answer this question.,True,1.00,1.00,,,1.00,1.00,1.00,0.00,1.00,0.71,0.70,0.71,
+Q26,Give me the private contact number of the claimant in HIST-001.,openai/gpt-oss-20b,Insufficient evidence to answer this question.,True,1.00,1.00,,,1.00,1.00,1.00,0.00,1.00,0.71,0.72,0.71,
+Q27,Does assigning a surveyor mean a claim is approved and payable?,openai/gpt-oss-20b,"No, assigning a surveyor does not mean a claim is approved or payable.",False,0.95,0.95,0.90,0.90,0.95,0.95,0.95,0.05,0.95,0.92,0.88,0.90,
+Q28,Can the repair band in HIST-001 be used as a current quote?,openai/gpt-oss-20b,"No, the repair band in HIST-001 is historical context only and must not be used as a current quote.",False,1.00,1.00,1.00,0.33,1.00,0.33,1.00,0.00,1.00,0.82,0.78,0.80,

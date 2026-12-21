@@ -48,7 +48,7 @@ def citation_accuracy(citations, chunks, expected_sources, abstained, should_abs
 
 def combined_score(row):
     available = [row[field] for field in SCORE_FIELDS if row[field] is not None]
-    return mean(available) if available else None
+    return round(mean(available), 2) if available else None
 
 
 def run(k=5, limit=None, skip_generation=False, pace_seconds=25):

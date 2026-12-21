@@ -27,7 +27,7 @@ def percentile(values, p):
     ordered = sorted(values)
     position = (len(ordered) - 1) * p / 100
     lower, upper = math.floor(position), math.ceil(position)
-    return ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower)
+    return round(ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower), 2)
 
 
 def trace_events(evaluation_id):

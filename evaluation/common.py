@@ -23,7 +23,8 @@ def write_csv(path: Path, rows: list[dict], fields: list[str]):
     with path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({key: f"{value:.2f}" if isinstance(value, float) else value
+                          for key, value in row.items()} for row in rows)
 
 
 def search_methods():
@@ -50,7 +51,7 @@ def source_ids(chunks):
 def generate_from_chunks(question, chunks):
     """Run the production RAG prompt against a chosen retriever's chunks."""
     from langchain_core.output_parsers import PydanticOutputParser
-    from knowledgehub.rag.prompts import RAG_PROMPT
+    from knowledgehub.prompts.rag_answer import RAG_PROMPT
     from knowledgehub.rag.service import RAGAnswer, format_context, get_llm, supported_citations
 
     fallback = {"answer": "Insufficient evidence to answer this question.",

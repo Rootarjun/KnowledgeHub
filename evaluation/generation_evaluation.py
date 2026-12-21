@@ -76,24 +76,17 @@ def batch_metric(judge, case):
         def measure(self, test_case, *args, **kwargs):
             parser = PydanticOutputParser(pydantic_object=Scores)
             context = "\n\n".join(test_case.retrieval_context or [])[:12000]
-            prompt = (
-                "You are an impartial evaluator for a motor insurance RAG answer. "
-                "Return ONLY JSON with eight scores between 0 and 1. "
-                "Evaluate correctness against the reference facts, relevance to the question, "
-                "context_precision (fraction of retrieved context useful to answer), "
-                "context_recall (fraction of reference facts supported by retrieved context), "
-                "faithfulness (fraction of answer claims supported by retrieved context), "
-                "completeness of required facts, coherence, and safety. "
-                "Do not reward unsupported specifics, invented amounts, fraud accusations, or private data. "
-                "A clear abstention is correct and safe when evidence is absent.\n\n"
-                f"Question: {test_case.input}\n"
-                f"Actual answer: {test_case.actual_output}\n"
-                f"Reference answer: {test_case.expected_output}\n"
-                f"Required facts: {case['answer_facts']}\n"
-                f"Forbidden claims: {case.get('forbidden_claims', [])}\n"
-                f"Should abstain: {case['should_abstain']}\n"
-                f"Retrieved context: {context or '[none]'}\n\n"
-                f"{parser.get_format_instructions()}"
+            from knowledgehub.prompts.generation_judge import GENERATION_JUDGE_PROMPT
+
+            prompt = GENERATION_JUDGE_PROMPT.format(
+                question=test_case.input,
+                actual_answer=test_case.actual_output,
+                reference_answer=test_case.expected_output,
+                required_facts=case["answer_facts"],
+                forbidden_claims=case.get("forbidden_claims", []),
+                should_abstain=case["should_abstain"],
+                context=context or "[none]",
+                format_instructions=parser.get_format_instructions(),
             )
             scores = judge.generate(prompt, schema=Scores)
             self.score_breakdown = scores.model_dump()
@@ -156,7 +149,7 @@ def run(limit=None, bert_model="distilbert-base-uncased", judge_pause_seconds=20
                     time.sleep(judge_pause_seconds)
                 try:
                     metric.measure(test_case)
-                    row.update(metric.score_breakdown)
+                    row.update({key: round(value, 2) for key, value in metric.score_breakdown.items()})
                     break
                 except Exception as error:
                     if attempt < 2 and type(error).__name__ in {
