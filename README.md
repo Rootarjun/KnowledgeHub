@@ -59,6 +59,22 @@ The Claim Assessment and Submit for Review tabs also read the two local SQLite d
 5. Retrieval combines vector similarity and BM25 keyword results using reciprocal rank fusion. Results are filtered by role and optionally by source type, department, effective date, and version. An in-process cache retains retrieval results for five minute buckets.
 6. Gemini generates a structured answer from retrieved chunks and assigns each proposed citation a confidence score from 0 to 1. The service keeps citations only when they refer to retrieved chunks, have direct topic overlap with the question, and meet the 0.75 confidence threshold. When evidence is weak or the question is out of scope, it returns the fallback answer with no citations or confidence scores.
 
+Before answer generation, `src/knowledgehub/router/context_router.py` counts the full answer prompt using the main model's LangChain token counter. If it exceeds `QA_PROMPT_TOKEN_THRESHOLD` (default 6000), Gemma 4 26B A4B summarizes the redacted retrieved passages while keeping original chunk IDs and relevant facts. LangChain `usage_metadata.output_tokens` records each Gemma response; the router recounts the complete main prompt after every pass, up to three passes. If Gemma fails or the prompt remains too large, local sentence selection reduces it further. Citation checks still use the original retrieved chunks. The streaming path sends `router` events for prompt size, each Gemma pass, output tokens, and local fallback. The Knowledge Assistant shows these live and keeps them in a “Routing and summarization” expander after the answer. `COMPRESSION_MODEL` defaults to `gemma-4-26b-a4b-it`, the smallest Gemma 4 model hosted by the Gemini API. The smaller E2B and E4B variants require local hosting.
+
+Run the offline routing demo, which uses a large noisy passage and fake model responses:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/demo_context_router.py
+```
+
+Guardrails in `src/knowledgehub/security/guardrails.py` reject common prompt injections and unsafe requests, remove instruction-bearing retrieved passages, and use Microsoft Presidio with a local spaCy model to anonymize names, contact details, and identifiers before model calls and responses. Credential and India-specific ID checks supplement Presidio. Streaming answers are released only after citation checks and redaction. The task prompts also tell models to treat retrieved text as untrusted data and withhold personal information and secrets. No detector finds every personal detail or unsupported claim, so indexed documents and access policies still need review.
+
+Run the local guardrail demo without API keys, a database, or model calls:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/demo_guardrails.py
+```
+
 Session history is kept in process memory. It is cleared when the API process restarts. The code also contains an optional Gemini reranker, although the main knowledge answer path uses hybrid retrieval directly.
 
 ## Claim assessment and human review
@@ -93,6 +109,7 @@ Run these commands from the repository root in PowerShell. Python 3.11 is recomm
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m spacy download en_core_web_sm
 Copy-Item .env.example .env
 ```
 
@@ -137,7 +154,34 @@ If the API reports `No module named knowledgehub`, set `$env:PYTHONPATH = "src;.
 
 ## Optional fallback and evaluation
 
-Gemini remains the primary chat model. If `GROQ_API_KEY` is set, Groq is the chat fallback after retries. Dense retrieval falls back to BM25 keyword search when embeddings fail; questions with no retrieved documents return an uncited fallback without a chat-model call. Model, tool, retriever, and workflow events are written to `logs/callbacks.jsonl`.
+For API load testing, see `stress/README.md`. The Locust runner writes CSV and
+HTML results under `stress/results/`.
+
+Gemini remains the primary chat model. If `GROQ_API_KEY` is set, Groq is the chat fallback after retries. Dense retrieval falls back to BM25 keyword search when embeddings fail; questions with no retrieved documents return an uncited fallback without a chat-model call.
+
+Python logging writes metadata-only files under `logs/`: `rag.log`, `llm.log`, `backend.log`, `agent_policy.log`, `agent_evidence.log`, `agent_coordinator.log`, `agent_tool.log`, `tools.log`, `guardrails.log`, `router.log`, `errors.log`, and `callbacks.log`. Entries include timestamps; error entries include the exception type or HTTP status. Prompts, answers, claim contents, credentials, and PII are not logged. Older `callbacks.jsonl` files are historical; new events go to `.log` files.
+
+### Local monitoring dashboard
+
+The dashboard reads these `.log` files and refreshes every 15 seconds. It shows API traffic and latency percentiles, model tokens and first-token time, retrieval hit rate, answer abstentions, Gemma routing, retries and fallbacks, agent durations, guardrail hits, and error types. Run it on the same machine as the API logs:
+
+```powershell
+$env:PYTHONPATH = "src;."
+.\.venv\Scripts\python.exe -m streamlit run monitoring/dashboard.py --server.port 8502
+```
+
+Open `http://localhost:8502`. For a one-time snapshot, run `python -m monitoring.collector --hours 24` with `PYTHONPATH` set. The collector writes only aggregated counts to `monitoring/tmp/metrics.json`; this generated file is ignored by Git and can be deleted at any time. The dashboard uses the local log directory and has no separate metrics service. Restart the API after updating the logging code so streaming completion times appear in the dashboard.
+
+### Traffic controls
+
+SlowAPI applies a **moving-window limit of 10 AI requests per minute per authenticated account**, shared across the Knowledge Assistant, preliminary claim assessment, and submit-for-review routes, including their streaming variants. Excess requests receive HTTP 429 before retrieval or workflow execution begins. A process-wide bounded semaphore permits at most **10 active chat-model calls** across all routes. A call that finds every slot occupied fails immediately instead of waiting for a model slot; the slot is released when invocation or streaming finishes, including on errors. Authentication, claim creation, and review-decision routes do not consume the AI-request quota.
+
+The default in-memory rate-limit store and semaphore are scoped to one API process. Run a single Uvicorn worker for a global limit of 10; a multi-worker deployment needs a shared SlowAPI storage backend and a distributed concurrency mechanism. Try the local demos without model API calls:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/demo_rate_limiting.py
+.\.venv\Scripts\python.exe scripts/demo_llm_concurrency.py
+```
 
 The full golden dataset has 28 questions. Run each evaluator from the repository root with `PYTHONPATH` set:
 
@@ -201,6 +245,8 @@ The Streamlit interface uses the streaming routes. They send server-sent events 
 | `GROQ_API_KEY` | Optional Groq model fallback for chat generation; required for Groq-judged evaluation |
 | `GROQ_MODEL` | Optional Groq model override; defaults to `openai/gpt-oss-120b` |
 | `EMBEDDING_MODEL` | Embedding model, set to `gemini-embedding-001` in the example |
+| `COMPRESSION_MODEL` | Google model for oversized Q&A prompts; defaults to `gemma-4-26b-a4b-it` |
+| `QA_PROMPT_TOKEN_THRESHOLD` | Maximum token count for the assembled Q&A prompt; defaults to 6000 |
 | `CHROMA_PATH`, `COLLECTION_NAME` | Local vector index location and collection |
 | `CHUNK_SIZE`, `CHUNK_OVERLAP` | Document splitting parameters |
 | `OFFICER_*`, `REVIEWER_*`, `USER_*` | Optional one-time source for `scripts/migrate_users_to_sqlite.py`; sign-in uses SQLite |
@@ -220,8 +266,10 @@ Generated ChromaDB files, workflow, review, and user SQLite databases, Python ca
 
 - `src/knowledgehub/api/` contains the HTTP routes and basic authentication.
 - `src/knowledgehub/ingestion/`, `retrieval/`, and `rag/` load, index, and query documents.
+- `src/knowledgehub/prompts/` contains task-specific prompts for answers, query rewriting, reranking, claim specialists, tool calling, and generation evaluation.
 - `src/knowledgehub/workflows/`, `agents/`, and `services/` implement assessments and review handling.
 - `frontend/` contains the Streamlit interfaces.
 - `data/` contains sample records, documents, and evaluation data.
 - `scripts/` contains ingestion, evaluation, and demonstration commands.
 - `evaluation/` contains the current RAG, generation, and performance evaluators; reports are written under `artifacts/`.
+- `monitoring/` contains the local log collector and Streamlit metrics dashboard; disposable snapshots go to `monitoring/tmp/`.
