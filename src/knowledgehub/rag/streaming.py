@@ -10,7 +10,7 @@ from knowledgehub.memory.contextualizer import contextualize_query
 from knowledgehub.memory.session_store import add_interaction
 from knowledgehub.prompts.rag_answer import RAG_PROMPT
 from knowledgehub.rag.service import (
-    RAGAnswer, format_context, get_llm, question_terms, supported_citations,
+    RAGAnswer, claim_tool_answer, format_context, get_llm, question_terms, supported_citations,
 )
 from knowledgehub.reliability.models import ModelCapacityError
 from knowledgehub.retrieval.hybrid import hybrid_search
@@ -100,6 +100,16 @@ def answer_question_stream(
         return
 
     session_key = f"{user_id}:{session_id}" if session_id else None
+    if re.search(r"\bCLM-\d+\b", question, re.IGNORECASE):
+        yield "status", {"message": "Executing claim lookup and calculation tools"}
+        tool_result = claim_tool_answer(question, question, filters)
+        if session_key:
+            add_interaction(session_key, question, tool_result["answer"])
+        if not tool_result["abstained"]:
+            for fragment in re.findall(r"\S+\s*|\s+", tool_result["answer"]):
+                yield "token", {"text": fragment}
+        yield "result", tool_result
+        return
     rewritten = question
     yield "status", {"message": "Retrieving information"}
     chunks = safe_chunks(hybrid_search(

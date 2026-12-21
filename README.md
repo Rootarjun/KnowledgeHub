@@ -59,6 +59,11 @@ The Claim Assessment and Submit for Review tabs also read the two local SQLite d
 5. Retrieval combines vector similarity and BM25 keyword results using reciprocal rank fusion. Results are filtered by role and optionally by source type, department, effective date, and version. An in-process cache retains retrieval results for five minute buckets.
 6. Gemini generates a structured answer from retrieved chunks and assigns each proposed citation a confidence score from 0 to 1. The service keeps citations only when they refer to retrieved chunks, have direct topic overlap with the question, and meet the 0.75 confidence threshold. When evidence is weak or the question is out of scope, it returns the fallback answer with no citations or confidence scores.
 
+Questions naming a claim ID (for example, `What is the repair estimate for
+CLM-1004?`) use the existing LangChain claim tools to read claim details,
+check coverage, and calculate an indicative repair estimate. These answers
+come from the claim database and rate card, so they have no document citations.
+
 Before answer generation, `src/knowledgehub/router/context_router.py` counts the full answer prompt using the main model's LangChain token counter. If it exceeds `QA_PROMPT_TOKEN_THRESHOLD` (default 6000), Gemma 4 26B A4B summarizes the redacted retrieved passages while keeping original chunk IDs and relevant facts. LangChain `usage_metadata.output_tokens` records each Gemma response; the router recounts the complete main prompt after every pass, up to three passes. If Gemma fails or the prompt remains too large, local sentence selection reduces it further. Citation checks still use the original retrieved chunks. The streaming path sends `router` events for prompt size, each Gemma pass, output tokens, and local fallback. The Knowledge Assistant shows these live and keeps them in a “Routing and summarization” expander after the answer. `COMPRESSION_MODEL` defaults to `gemma-4-26b-a4b-it`, the smallest Gemma 4 model hosted by the Gemini API. The smaller E2B and E4B variants require local hosting.
 
 Run the offline routing demo, which uses a large noisy passage and fake model responses:

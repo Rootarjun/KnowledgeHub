@@ -18,6 +18,7 @@ from knowledgehub.security.filters import get_allowed_access_levels
 from knowledgehub.security.guardrails import REFUSAL, redact_text, safe_chunks, validate_question, is_prompt_injection
 from knowledgehub.router.context_router import route_context
 from knowledgehub.observability.logging_config import log_event
+from knowledgehub.agents.tool_calling import review_claim
 
 
 class RAGAnswer(BaseModel):
@@ -34,6 +35,69 @@ QUESTION_STOPWORDS = {
     "where", "which", "who", "why", "with", "you", "your", "this",
     "that", "from", "about", "please", "tell", "me", "its", "it",
 }
+
+CLAIM_ID_PATTERN = re.compile(r"\bCLM-\d+\b", re.IGNORECASE)
+
+
+def format_claim_tool_results(results: list[dict]) -> str:
+    """Turn verified tool values into prose without exposing serialized data."""
+    lines = []
+    for item in results:
+        value = item.get("result", {})
+        if not isinstance(value, dict) or value.get("ok") is not True:
+            continue
+        if item.get("tool") == "get_claim_details":
+            claim = value.get("claim", {})
+            lines.extend([
+                f"Claim {claim.get('claim_id', '')}",
+                f"Status: {str(claim.get('claim_status', 'unknown')).replace('_', ' ')}",
+                f"Incident date: {claim.get('incident_date', 'unknown')}",
+                f"Vehicle: {str(claim.get('vehicle_type', 'unknown')).replace('_', ' ')}",
+                f"Damage: {str(claim.get('damage_type', 'unknown')).replace('_', ' ')}",
+                f"Severity: {str(claim.get('severity', 'unknown')).replace('_', ' ')}",
+            ])
+        elif item.get("tool") == "lookup_policy_coverage":
+            lines.append(f"Coverage result: {str(value.get('coverage_result', 'unknown')).replace('_', ' ')}")
+            if value.get("explanation"):
+                lines.append(f"Coverage explanation: {value['explanation']}")
+        elif item.get("tool") == "calculate_repair_estimate":
+            currency = value.get("currency", "INR")
+            lines.append(f"Indicative repair estimate: {currency} {value['total']:,.2f}")
+            for part, amount in value.get("line_items", {}).items():
+                lines.append(f"{part.replace('_', ' ').title()}: {currency} {amount:,.2f}")
+            lines.extend([
+                f"Parts total: {currency} {value['parts_total']:,.2f}",
+                f"Labour: {value['labour_hours']} hours x {currency} {value['labour_rate']:,.2f} = {currency} {value['labour_total']:,.2f}",
+                f"Severity multiplier: {value['severity_multiplier']}",
+                f"Tax: {currency} {value['tax']:,.2f}",
+            ])
+    return redact_text("\n".join(lines)) if lines else ""
+
+
+def claim_tool_answer(question: str, rewritten_query: str, applied_filters: dict) -> dict | None:
+    """Use the existing claim tools for explicit claim questions."""
+    if not CLAIM_ID_PATTERN.search(question):
+        return None
+    try:
+        tool_response = review_claim(question)
+        results = tool_response.get("tool_results", [])
+        answer = format_claim_tool_results(results)
+        supported = bool(answer)
+        if not supported:
+            answer = "Insufficient evidence to answer this question."
+        if is_prompt_injection(answer):
+            supported = False
+            answer = "Insufficient evidence to answer this question."
+    except ModelCapacityError:
+        raise
+    except Exception:
+        supported = False
+        answer = "Claim tools are currently unavailable. Please try again."
+    return {
+        "answer": answer, "citations": [], "citation_confidence": {},
+        "retrieved_chunks": [], "abstained": not supported,
+        "rewritten_query": rewritten_query, "applied_filters": applied_filters,
+    }
 
 
 def question_terms(question: str) -> set[str]:
@@ -189,6 +253,11 @@ def answer_question(
         return abstain(question)
 
     session_key = f"{user_id}:{session_id}" if session_id else None
+    tool_result = claim_tool_answer(question, question, applied_filters)
+    if tool_result is not None:
+        if session_key:
+            add_interaction(session_key, question, tool_result["answer"])
+        return tool_result
     chunks = safe_chunks(hybrid_reranked_search(
         question=expand_query(question),
         top_k=top_k,
