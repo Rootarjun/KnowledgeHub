@@ -152,6 +152,42 @@ Open `http://localhost:8501`. Sign in as the officer or reviewer using the crede
 
 If the API reports `No module named knowledgehub`, set `$env:PYTHONPATH = "src;."` in that terminal. If `pip.exe` reports a launcher error after moving the project, recreate `.venv` and use `.\.venv\Scripts\python.exe -m pip` as above.
 
+## Docker Compose
+
+Nginx is the only service exposed to the host on port 80. It routes `/chat/`
+to the Streamlit application, `/monitor/` to the protected dashboard, and
+`/api/` to FastAPI. The three application ports stay on the Docker network.
+See [nginx/README.md](nginx/README.md) for monitoring password creation,
+proxy details, verification commands, Azure deployment, and troubleshooting.
+Copy `.env.example` to `.env` and set the API keys and initial staff passwords.
+On first setup, initialize the SQLite files and Chroma index using the selected
+migration and ingestion scripts in the API image:
+
+```powershell
+Copy-Item .env.example .env
+docker compose build
+docker compose run --rm backend python scripts/migrate_claims_to_sqlite.py
+docker compose run --rm backend python scripts/migrate_users_to_sqlite.py
+docker compose run --rm backend python scripts/ingest_all.py
+```
+
+Create `nginx/monitor.htpasswd` as described in the Nginx guide, then start
+the stack:
+
+```powershell
+docker compose up -d
+```
+
+Open `http://localhost/chat/` for the application, `http://localhost/monitor/`
+for monitoring, and `http://localhost/api/docs` for the API. Existing local
+`data/` and `storage/` directories are mounted into the backend, so databases
+and indexes survive container rebuilds. The frontend mounts only the claims
+and reviews databases for its claim selector. The dashboard reads the backend's
+shared `logs/` directory. Database files, logs, and `.env` are not baked into
+the images. The backend image includes only the workflow script needed at
+runtime plus the migration and ingestion scripts; evaluation, artifacts,
+notebooks, stress tests, and tests are excluded from the build context.
+
 ## Optional fallback and evaluation
 
 For API load testing, see `stress/README.md`. The Locust runner writes CSV and
