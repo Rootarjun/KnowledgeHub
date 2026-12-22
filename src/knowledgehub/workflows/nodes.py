@@ -19,6 +19,11 @@ def load_claim(state: ClaimAssessmentState) -> dict:
         name="workflow:claim", timeout=8,
     )
 
+# - First lambda — primary call: when invoked, it calls get_claim_details() with the current claim ID.
+# - Second lambda — fallback: if the primary call fails after its retry attempts, it returns a structured “claim tool unavailable” result. It doesn’t call the database.
+# - name="workflow:claim": gives this operation a name for its circuit breaker and logs. Failures are tracked under this name.
+# - timeout=8: each attempt is allowed up to 8 seconds. If it takes longer, run_with_recovery raises a timeout error and treats that attempt as failed.
+# - result: receives whichever result succeeds: the database result from the primary, or the fallback dictionary.
     if not result["ok"]:
         return {
             "errors": [result["error_code"]],

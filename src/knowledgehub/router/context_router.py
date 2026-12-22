@@ -49,9 +49,10 @@ def _format_context(chunks):
     )
 
 
-def _count_prompt_tokens(counter, question, context, format_instructions):
+def _count_prompt_tokens(counter, question, context, format_instructions, history=""):
     messages = RAG_PROMPT.format_messages(
         question=question, context=context, format_instructions=format_instructions,
+        history=history,
     )
     if hasattr(counter, "get_num_tokens_from_messages"):
         return counter.get_num_tokens_from_messages(messages)
@@ -75,7 +76,7 @@ def _extract_chunks(raw, originals):
     return result
 
 
-def _trim_locally(chunks, question, counter, format_instructions, threshold):
+def _trim_locally(chunks, question, counter, format_instructions, threshold, history=""):
     """Keep relevant original sentences if Gemma fails or exhausts its passes."""
     terms = set(re.findall(r"[a-z0-9]+", question.lower()))
     selected = []
@@ -83,7 +84,7 @@ def _trim_locally(chunks, question, counter, format_instructions, threshold):
         sentences = re.split(r"(?<=[.!?])\s+", chunk["text"])
         ranked = sorted(sentences, key=lambda s: len(terms & set(re.findall(r"[a-z0-9]+", s.lower()))), reverse=True)
         selected.append({**chunk, "text": ranked[0]})
-    while selected and _count_prompt_tokens(counter, question, _format_context(selected), format_instructions) > threshold:
+    while selected and _count_prompt_tokens(counter, question, _format_context(selected), format_instructions, history) > threshold:
         if len(selected) > 1:
             selected.pop()
         else:
@@ -92,12 +93,12 @@ def _trim_locally(chunks, question, counter, format_instructions, threshold):
 
 
 def iter_route_context(question, chunks, format_instructions, token_counter, *,
-                       threshold=None, compressor=None, max_passes=3):
+                       threshold=None, compressor=None, max_passes=3, history=""):
     settings = get_settings()
     threshold = threshold or settings.qa_prompt_token_threshold
     chunks = safe_chunks(chunks)
     context = _format_context(chunks)
-    initial = _count_prompt_tokens(token_counter, question, context, format_instructions)
+    initial = _count_prompt_tokens(token_counter, question, context, format_instructions, history)
     log_event("router", "prompt_counted", input_tokens=initial, threshold=threshold)
     yield "status", {"message": f"Prompt size: {initial} / {threshold} tokens"}
     if initial <= threshold:
@@ -132,7 +133,7 @@ def iter_route_context(question, chunks, format_instructions, token_counter, *,
             usage = getattr(response, "usage_metadata", None) or {}
             output_counts.append(int(usage.get("output_tokens") or 0))
             context = _format_context(current)
-            final = _count_prompt_tokens(token_counter, question, context, format_instructions)
+            final = _count_prompt_tokens(token_counter, question, context, format_instructions, history)
             log_event("router", "slm_pass_end", pass_number=attempt + 1,
                       output_tokens=output_counts[-1], final_tokens=final)
             yield "status", {"message": f"Gemma output: {output_counts[-1]} tokens; main prompt: {final} / {threshold}"}
@@ -146,9 +147,9 @@ def iter_route_context(question, chunks, format_instructions, token_counter, *,
             break
 
     yield "status", {"message": "Trimming remaining context to fit the limit"}
-    current = _trim_locally(current, question, token_counter, format_instructions, threshold)
+    current = _trim_locally(current, question, token_counter, format_instructions, threshold, history)
     context = _format_context(current)
-    final = _count_prompt_tokens(token_counter, question, context, format_instructions)
+    final = _count_prompt_tokens(token_counter, question, context, format_instructions, history)
     if not current or final > threshold:
         log_event("router", "prompt_over_limit", level=40, final_tokens=final, threshold=threshold)
         raise ValueError("Question and prompt instructions exceed the token threshold")

@@ -11,8 +11,8 @@ from knowledgehub.retrieval.reranker import hybrid_reranked_search
 from knowledgehub.retrieval.hybrid import hybrid_search
 from datetime import date
 
-from knowledgehub.memory.contextualizer import contextualize_query
-from knowledgehub.memory.session_store import add_interaction
+from knowledgehub.memory.contextualizer import contextualize_query, format_history
+from knowledgehub.memory.session_store import add_interaction, get_messages
 from knowledgehub.graph.knowledge_graph import expand_query
 from knowledgehub.security.filters import get_allowed_access_levels
 from knowledgehub.security.guardrails import REFUSAL, redact_text, safe_chunks, validate_question, is_prompt_injection
@@ -288,7 +288,8 @@ def answer_question(
 
         llm = get_llm()
         instructions = parser.get_format_instructions()
-        routed = route_context(question, chunks, instructions, llm.primary)
+        history = redact_text(format_history(get_messages(session_key))) if session_key else ""
+        routed = route_context(question, chunks, instructions, llm.primary, history=history)
         chain = RAG_PROMPT | llm | parser
 
         # response = chain.invoke({
@@ -302,6 +303,7 @@ def answer_question(
             {
                 "question": question,
                 "context": routed.context,
+                "history": history,
                 "format_instructions": instructions,
             },
         )

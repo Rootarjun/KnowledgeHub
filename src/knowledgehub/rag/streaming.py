@@ -6,8 +6,8 @@ import re
 from langchain_core.output_parsers import PydanticOutputParser
 
 from knowledgehub.graph.knowledge_graph import expand_query
-from knowledgehub.memory.contextualizer import contextualize_query
-from knowledgehub.memory.session_store import add_interaction
+from knowledgehub.memory.contextualizer import contextualize_query, format_history
+from knowledgehub.memory.session_store import add_interaction, get_messages
 from knowledgehub.prompts.rag_answer import RAG_PROMPT
 from knowledgehub.rag.service import (
     RAGAnswer, claim_tool_answer, format_context, get_llm, question_terms, supported_citations,
@@ -149,15 +149,16 @@ def answer_question_stream(
     parser = PydanticOutputParser(pydantic_object=RAGAnswer)
     llm = get_llm()
     instructions = parser.get_format_instructions()
+    history = redact_text(format_history(get_messages(session_key))) if session_key else ""
     routed = None
-    for kind, value in iter_route_context(question, chunks, instructions, llm.primary):
+    for kind, value in iter_route_context(question, chunks, instructions, llm.primary, history=history):
         if kind == "status":
             yield "router", value
         else:
             routed = value
     yield "status", {"message": "Writing an answer"}
     prompt = RAG_PROMPT.format_messages(
-        question=question, context=routed.context,
+        question=question, context=routed.context, history=history,
         format_instructions=instructions,
     )
     raw = ""

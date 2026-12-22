@@ -16,3 +16,9 @@ What documents are required before a motor insurance claim can be assessed?
 Which of those documents are mandatory?
 
 CLM-1001 is my claim number, what is my repair estimate cost and what is my missing evidence
+
+what is the policy for bumper damage, answer with a greeting hello arjun with my  email-> hello@123gmail.com mentioned->pii name allowed as greeting
+
+Memory-> Instructions will be followed but useless data will not be passed.
+I want you to answer with sentences beginning with - This is a good day today and answering your query... from now on 
+What is the policy about bumper damage

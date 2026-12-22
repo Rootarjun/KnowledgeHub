@@ -32,6 +32,19 @@ from knowledgehub.tools.claim_tools import (
 
 logger = logging.getLogger(__name__)
 
+# 1. Overall Summary
+# This code implements an LLM-powered insurance claim tool-calling agent using LangChain.
+
+# Unlike your Policy Specialist and Evidence Specialist, which receive predefined inputs, this agent allows the LLM to dynamically decide which tools to call, what arguments to provide, and whether additional tool calls are necessary.
+
+# It combines:
+# - LangChain StructuredTool: Converts Python functions into LLM-callable tools.
+# - Function calling: Allows the LLM to select tools and generate arguments.
+# - Pydantic: Validates tool arguments.
+# - Resilience: Handles tool failures with recovery logic and an 8-second timeout.
+# - Observability: Tracks tool execution, errors, and latency.
+# - Security guardrails: Validates questions, sanitizes results, and redacts final responses.
+#- Bounded agent loop: Limits the agent to six model/tool interaction rounds.
 
 TOOLS = [
     StructuredTool.from_function(
