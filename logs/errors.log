@@ -1,0 +1,80 @@
+2026-12-21T00:28:33+0530 ERROR knowledgehub.telemetry.backend error_type=DemoError event=sample_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.backend error_type=ModelCapacityError event=model_capacity_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=retry-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=retry-test attempt=2 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=fallback-test attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=provider attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=provider attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=timeout-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=both-fail attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=both-fail:fallback attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=stream-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=partial-stream attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.llm pid=27060 name=gemini-chat attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.llm pid=27060 name=gemini-chat attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.tools pid=27060 name=tool:get_claim_details attempt=1 error_type=TypeError transient=False event=call_error
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.tools pid=27060 name=get_claim_details error_type=TOOL_UNAVAILABLE event=tool_result_error
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.tools pid=27060 name=get_claim_details error_type=INVALID_ARGUMENTS event=tool_error
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.rag pid=27060 name=retrieval:dense attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=workflow:claim attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.backend error_type=ModelCapacityError event=model_capacity_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=retry-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=retry-test attempt=2 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=fallback-test attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=provider attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=provider attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=timeout-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=both-fail attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=both-fail:fallback attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=stream-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=partial-stream attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.llm pid=14268 name=gemini-chat attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.llm pid=14268 name=gemini-chat attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.tools pid=14268 name=tool:get_claim_details attempt=1 error_type=TypeError transient=False event=call_error
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.tools pid=14268 name=get_claim_details error_type=TOOL_UNAVAILABLE event=tool_result_error
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.tools pid=14268 name=get_claim_details error_type=INVALID_ARGUMENTS event=tool_error
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.rag pid=14268 name=retrieval:dense attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=workflow:claim attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T06:28:37+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a29749-a8fa-7113-a4b2-5b9e91038130 duration_ms=854.01 error_type=GoogleAPIError event=llm_error
+2026-12-21T06:28:37+0000 ERROR knowledgehub.telemetry.router pid=1 name=gemma-compression attempt=1 error_type=GoogleAPIError transient=False event=call_error
+2026-12-21T06:28:37+0000 ERROR knowledgehub.telemetry.router pass_number=1 error_type=GoogleAPIError event=slm_error
+2026-12-21T12:03:00+0530 ERROR knowledgehub.telemetry.llm pid=21960 run_id=01a2974d-aac7-70e3-83e4-c81aa95b6b66 duration_ms=1151.21 error_type=GoogleAPIError event=llm_error
+2026-12-21T12:03:00+0530 ERROR knowledgehub.telemetry.router pid=21960 name=gemma-compression attempt=1 error_type=GoogleAPIError transient=False event=call_error
+2026-12-21T12:03:00+0530 ERROR knowledgehub.telemetry.router pass_number=1 error_type=GoogleAPIError event=slm_error
+2026-12-21T07:45:01+0000 ERROR knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=873ca22c-a612-43a9-a3ad-37fef5dcd00c name=await_human_review duration_ms=0.63 error_type=GraphInterrupt event=node_error
+2026-12-21T08:28:25+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=1 error_type=GoogleGenerativeAIError transient=False event=call_error
+2026-12-21T08:45:53+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a297c7-481b-70a9-92ba-c5acb068a122 duration_ms=4051.7 error_type=ConnectError event=llm_error
+2026-12-21T08:45:53+0000 ERROR knowledgehub.telemetry.llm pid=1 name=gemini-chat attempt=1 error_type=ConnectError transient=False event=call_error
+2026-12-21T08:46:17+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a297c7-57f4-77a0-97c0-4e7e2a757f74 duration_ms=24139.79 error_type=APITimeoutError event=llm_error
+2026-12-21T08:46:17+0000 ERROR knowledgehub.telemetry.llm pid=1 name=gemini-chat:fallback attempt=1 error_type=APITimeoutError transient=True event=call_error
+2026-12-21T08:55:41+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=1 error_type=GoogleGenerativeAIError transient=False event=call_error
+2026-12-21T08:55:46+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a297d0-52b4-7407-8595-1c8153886fc4 parent_run_id=01a297d0-52b0-77cd-a9f5-0118fe140d06 duration_ms=4007.49 error_type=ConnectError event=llm_error
+2026-12-21T08:55:46+0000 ERROR knowledgehub.telemetry.llm pid=1 name=gemini-chat attempt=1 error_type=ConnectError transient=False event=call_error
+2026-12-21T08:55:50+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a297d0-6261-72d4-8b92-eb80909f8cc6 parent_run_id=01a297d0-52b0-77cd-a9f5-0118fe140d06 duration_ms=4008.24 error_type=APIConnectionError event=llm_error
+2026-12-21T08:55:50+0000 ERROR knowledgehub.telemetry.llm pid=1 name=gemini-chat:fallback attempt=1 error_type=APIConnectionError transient=False event=call_error
+2026-12-21T08:55:50+0000 ERROR knowledgehub.telemetry.backend error_type=APIConnectionError event=knowledge_stream_error
+2026-12-21T09:04:04+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a297d7-8938-731e-9167-cd5deb9a5f71 duration_ms=29467.1 error_type=GoogleAPIError event=llm_error
+2026-12-21T09:04:04+0000 ERROR knowledgehub.telemetry.router pid=1 name=gemma-compression attempt=1 error_type=GoogleAPIError transient=False event=call_error
+2026-12-21T09:04:04+0000 ERROR knowledgehub.telemetry.router pass_number=1 error_type=GoogleAPIError event=slm_error
+2026-12-22T13:48:39+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=1 error_type=GoogleGenerativeAIError transient=False event=call_error
+2026-12-22T13:48:44+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a29e02-e7d8-71d6-b985-02b69a9a1aaa parent_run_id=01a29e02-e7d1-711b-8085-3cd99d6c0668 duration_ms=4014.61 error_type=ConnectError event=llm_error
+2026-12-22T13:48:44+0000 ERROR knowledgehub.telemetry.llm pid=1 name=gemini-chat attempt=1 error_type=ConnectError transient=False event=call_error
+2026-12-22T13:49:08+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a29e02-f78e-7054-baf2-06704be66140 parent_run_id=01a29e02-e7d1-711b-8085-3cd99d6c0668 duration_ms=24078.92 error_type=APITimeoutError event=llm_error
+2026-12-22T13:49:08+0000 ERROR knowledgehub.telemetry.llm pid=1 name=gemini-chat:fallback attempt=1 error_type=APITimeoutError transient=True event=call_error
+2026-12-22T13:49:12+0000 ERROR knowledgehub.telemetry.llm pid=1 run_id=01a29e03-569c-778f-b1ff-c0e736ba1f13 parent_run_id=01a29e02-e7d1-711b-8085-3cd99d6c0668 duration_ms=4006.02 error_type=APIConnectionError event=llm_error
+2026-12-22T13:49:12+0000 ERROR knowledgehub.telemetry.llm pid=1 name=gemini-chat:fallback attempt=2 error_type=APIConnectionError transient=False event=call_error
+2026-12-22T13:49:12+0000 ERROR knowledgehub.telemetry.backend error_type=APIConnectionError event=knowledge_stream_error
+2026-12-22T13:49:41+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-22T13:49:49+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=2 error_type=TimeoutError transient=True event=call_error
+2026-12-22T19:23:37+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error
+2026-12-22T19:23:40+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error
+2026-12-22T19:23:57+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error
+2026-12-22T19:24:25+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error
+2026-12-22T19:26:58+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error
+2026-12-22T19:27:12+0530 ERROR knowledgehub.telemetry.llm pid=25172 run_id=01a29e0a-b2fe-713b-9418-0a554881b9ce duration_ms=1033.63 error_type=GoogleAPIError event=llm_error
+2026-12-22T19:27:12+0530 ERROR knowledgehub.telemetry.router pid=25172 name=gemma-compression attempt=1 error_type=GoogleAPIError transient=False event=call_error
+2026-12-22T19:27:12+0530 ERROR knowledgehub.telemetry.router pass_number=1 error_type=GoogleAPIError event=slm_error
+2026-12-22T19:27:19+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error
+2026-12-22T19:28:47+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error
+2026-12-22T19:29:04+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error
+2026-12-22T19:29:52+0530 ERROR knowledgehub.telemetry.backend error_type=ValueError event=knowledge_stream_error

@@ -1,0 +1,35 @@
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.tools pid=27060 name=tool:get_claim_details attempt=1 error_type=TypeError transient=False event=call_error
+2026-12-21T09:42:04+0530 INFO knowledgehub.telemetry.tools pid=27060 name=tool:get_claim_details:fallback event=fallback_start
+2026-12-21T09:42:04+0530 INFO knowledgehub.telemetry.tools pid=27060 name=tool:get_claim_details:fallback event=fallback_success
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.tools pid=27060 name=get_claim_details error_type=TOOL_UNAVAILABLE event=tool_result_error
+2026-12-21T09:42:04+0530 INFO knowledgehub.telemetry.tools name=get_claim_details status=error duration_ms=1.7 error_type=TOOL_UNAVAILABLE event=tool_call
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.tools pid=27060 name=get_claim_details error_type=INVALID_ARGUMENTS event=tool_error
+2026-12-21T09:42:04+0530 INFO knowledgehub.telemetry.tools name=get_claim_details status=error duration_ms=0.68 error_type=INVALID_ARGUMENTS event=tool_call
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.tools pid=14268 name=tool:get_claim_details attempt=1 error_type=TypeError transient=False event=call_error
+2026-12-21T09:51:55+0530 INFO knowledgehub.telemetry.tools pid=14268 name=tool:get_claim_details:fallback event=fallback_start
+2026-12-21T09:51:55+0530 INFO knowledgehub.telemetry.tools pid=14268 name=tool:get_claim_details:fallback event=fallback_success
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.tools pid=14268 name=get_claim_details error_type=TOOL_UNAVAILABLE event=tool_result_error
+2026-12-21T09:51:55+0530 INFO knowledgehub.telemetry.tools name=get_claim_details status=error duration_ms=1.67 error_type=TOOL_UNAVAILABLE event=tool_call
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.tools pid=14268 name=get_claim_details error_type=INVALID_ARGUMENTS event=tool_error
+2026-12-21T09:51:55+0530 INFO knowledgehub.telemetry.tools name=get_claim_details status=error duration_ms=0.17 error_type=INVALID_ARGUMENTS event=tool_call
+2026-12-21T08:39:39+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297c1-a233-7746-abaf-cdd3f331b1b0 name=get_claim_details event=tool_start
+2026-12-21T08:39:39+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297c1-a233-7746-abaf-cdd3f331b1b0 duration_ms=6.45 event=tool_end
+2026-12-21T08:39:39+0000 INFO knowledgehub.telemetry.tools name=get_claim_details status=success duration_ms=7.44 event=tool_call
+2026-12-21T08:39:43+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297c1-b1d1-702e-9cee-019299696509 name=calculate_repair_estimate event=tool_start
+2026-12-21T08:39:43+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297c1-b1d1-702e-9cee-019299696509 duration_ms=3.25 event=tool_end
+2026-12-21T08:39:43+0000 INFO knowledgehub.telemetry.tools name=calculate_repair_estimate status=success duration_ms=4.41 event=tool_call
+2026-12-21T08:46:26+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297c7-d742-7703-aeff-c745eea3fa59 name=get_claim_details event=tool_start
+2026-12-21T08:46:26+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297c7-d742-7703-aeff-c745eea3fa59 duration_ms=13.41 event=tool_end
+2026-12-21T08:46:26+0000 INFO knowledgehub.telemetry.tools name=get_claim_details status=success duration_ms=15.24 event=tool_call
+2026-12-21T08:46:27+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297c7-dcbf-7357-b59f-70d922fb1b17 name=calculate_repair_estimate event=tool_start
+2026-12-21T08:46:27+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297c7-dcbf-7357-b59f-70d922fb1b17 duration_ms=5.38 event=tool_end
+2026-12-21T08:46:27+0000 INFO knowledgehub.telemetry.tools name=calculate_repair_estimate status=success duration_ms=7.3 event=tool_call
+2026-12-21T08:52:34+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297cd-7723-7023-b482-0cbbbf00c04f name=get_claim_details event=tool_start
+2026-12-21T08:52:34+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297cd-7723-7023-b482-0cbbbf00c04f duration_ms=12.35 event=tool_end
+2026-12-21T08:52:34+0000 INFO knowledgehub.telemetry.tools name=get_claim_details status=success duration_ms=15.02 event=tool_call
+2026-12-21T08:52:35+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297cd-7ae5-7767-a8dd-cb4ca7c551cb name=lookup_policy_coverage event=tool_start
+2026-12-21T08:52:35+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297cd-7ae5-7767-a8dd-cb4ca7c551cb duration_ms=15.73 event=tool_end
+2026-12-21T08:52:35+0000 INFO knowledgehub.telemetry.tools name=lookup_policy_coverage status=success duration_ms=17.96 event=tool_call
+2026-12-21T08:52:35+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297cd-7b13-7780-aea0-2c454012586b name=calculate_repair_estimate event=tool_start
+2026-12-21T08:52:35+0000 INFO knowledgehub.telemetry.tools pid=1 run_id=01a297cd-7b13-7780-aea0-2c454012586b duration_ms=5.39 event=tool_end
+2026-12-21T08:52:35+0000 INFO knowledgehub.telemetry.tools name=calculate_repair_estimate status=success duration_ms=7.33 event=tool_call

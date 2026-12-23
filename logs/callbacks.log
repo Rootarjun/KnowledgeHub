@@ -1,0 +1,134 @@
+2026-12-21T00:35:34+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=bf94c290-44b0-49fb-9209-3fd8f984f8b9 name=load_claim event=node_start
+2026-12-21T00:35:34+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=bf94c290-44b0-49fb-9209-3fd8f984f8b9 name=load_claim duration_ms=1.17 event=node_end
+2026-12-21T00:35:34+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=67e6ea71-78e3-425f-8eb6-f099a89f7bd2 name=check_policy event=node_start
+2026-12-21T00:35:34+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=67e6ea71-78e3-425f-8eb6-f099a89f7bd2 name=check_policy duration_ms=3.08 event=node_end
+2026-12-21T00:35:34+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=afaab2f6-615f-47ea-9fd9-fcd3790e8ac9 name=retrieve_evidence event=node_start
+2026-12-21T00:35:35+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=afaab2f6-615f-47ea-9fd9-fcd3790e8ac9 name=retrieve_evidence duration_ms=1370.31 event=node_end
+2026-12-21T00:35:35+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=5fa4d99e-9ee0-4864-a6a6-ad69d0d1fce1 name=calculate_estimate event=node_start
+2026-12-21T00:35:35+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=5fa4d99e-9ee0-4864-a6a6-ad69d0d1fce1 name=calculate_estimate duration_ms=1.15 event=node_end
+2026-12-21T00:35:35+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=dde30f35-247c-474a-8d6a-977d14d0320b name=prepare_assessment event=node_start
+2026-12-21T00:35:35+0530 INFO knowledgehub.telemetry.callbacks pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=dde30f35-247c-474a-8d6a-977d14d0320b name=prepare_assessment duration_ms=0.12 event=node_end
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=retry-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=retry-test attempt=2 delay_ms=250.0 event=retry_scheduled
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=retry-test attempt=2 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=retry-test attempt=3 delay_ms=500.0 event=retry_scheduled
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=fallback-test attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=fallback-test:fallback event=fallback_start
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=fallback-test:fallback event=fallback_success
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=provider attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=provider:fallback event=fallback_start
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=provider:fallback event=fallback_success
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=provider attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=provider event=circuit_opened
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=provider:fallback event=fallback_start
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=provider:fallback event=fallback_success
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=provider error_type=CircuitOpenError event=circuit_open
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=provider:fallback event=fallback_start
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=provider:fallback event=fallback_success
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=timeout-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=timeout-test:fallback event=fallback_start
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=timeout-test:fallback event=fallback_success
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=both-fail attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=both-fail:fallback event=fallback_start
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=both-fail:fallback attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=stream-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=stream-test:fallback event=fallback_start
+2026-12-21T09:42:03+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=stream-test:fallback event=fallback_success
+2026-12-21T09:42:03+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=partial-stream attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.callbacks pid=27060 name=workflow:claim attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:04+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=workflow:claim:fallback event=fallback_start
+2026-12-21T09:42:04+0530 INFO knowledgehub.telemetry.callbacks pid=27060 name=workflow:claim:fallback event=fallback_success
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=retry-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=retry-test attempt=2 delay_ms=250.0 event=retry_scheduled
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=retry-test attempt=2 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=retry-test attempt=3 delay_ms=500.0 event=retry_scheduled
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=fallback-test attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=fallback-test:fallback event=fallback_start
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=fallback-test:fallback event=fallback_success
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=provider attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=provider:fallback event=fallback_start
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=provider:fallback event=fallback_success
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=provider attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=provider event=circuit_opened
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=provider:fallback event=fallback_start
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=provider:fallback event=fallback_success
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=provider error_type=CircuitOpenError event=circuit_open
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=provider:fallback event=fallback_start
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=provider:fallback event=fallback_success
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=timeout-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=timeout-test:fallback event=fallback_start
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=timeout-test:fallback event=fallback_success
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=both-fail attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=both-fail:fallback event=fallback_start
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=both-fail:fallback attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=stream-test attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=stream-test:fallback event=fallback_start
+2026-12-21T09:51:54+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=stream-test:fallback event=fallback_success
+2026-12-21T09:51:54+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=partial-stream attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.callbacks pid=14268 name=workflow:claim attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:55+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=workflow:claim:fallback event=fallback_start
+2026-12-21T09:51:55+0530 INFO knowledgehub.telemetry.callbacks pid=14268 name=workflow:claim:fallback event=fallback_success
+2026-12-21T10:13:14+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=358b7e54-d0d5-4fbc-b7a6-fe9aefa84182 name=load_claim event=node_start
+2026-12-21T10:13:14+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=358b7e54-d0d5-4fbc-b7a6-fe9aefa84182 name=load_claim duration_ms=2.06 event=node_end
+2026-12-21T10:13:14+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=88435f62-88d1-4cfd-b1df-030dd324049f name=check_policy event=node_start
+2026-12-21T10:13:14+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=88435f62-88d1-4cfd-b1df-030dd324049f name=check_policy duration_ms=15.67 event=node_end
+2026-12-21T10:13:14+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=c786e3d4-8d41-4289-baf4-059cf2384478 name=retrieve_evidence event=node_start
+2026-12-21T10:13:16+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=c786e3d4-8d41-4289-baf4-059cf2384478 name=retrieve_evidence duration_ms=2106.13 event=node_end
+2026-12-21T10:13:16+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=219e4de5-9a08-4800-b887-d3be83fef6a3 name=calculate_estimate event=node_start
+2026-12-21T10:13:16+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=219e4de5-9a08-4800-b887-d3be83fef6a3 name=calculate_estimate duration_ms=9.87 event=node_end
+2026-12-21T10:13:16+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=5d3003d9-88a5-4e23-b268-c42e14df2518 name=prepare_assessment event=node_start
+2026-12-21T10:13:16+0530 INFO knowledgehub.telemetry.callbacks pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=5d3003d9-88a5-4e23-b268-c42e14df2518 name=prepare_assessment duration_ms=0.15 event=node_end
+2026-12-21T06:11:57+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=4eecd110-6bc4-469e-9932-46fce05a27ce name=load_claim event=node_start
+2026-12-21T06:11:57+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=4eecd110-6bc4-469e-9932-46fce05a27ce name=load_claim duration_ms=5.85 event=node_end
+2026-12-21T06:11:57+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=f5e26db2-9c7c-454f-b808-d9381a8509e8 name=check_policy event=node_start
+2026-12-21T06:11:57+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=f5e26db2-9c7c-454f-b808-d9381a8509e8 name=check_policy duration_ms=17.48 event=node_end
+2026-12-21T06:11:57+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=d865c832-65d1-48c7-8d39-267283df7a6b name=retrieve_evidence event=node_start
+2026-12-21T06:11:59+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=d865c832-65d1-48c7-8d39-267283df7a6b name=retrieve_evidence duration_ms=1942.48 event=node_end
+2026-12-21T06:11:59+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=3558d293-75a0-4605-916e-89c216372a93 name=calculate_estimate event=node_start
+2026-12-21T06:11:59+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=3558d293-75a0-4605-916e-89c216372a93 name=calculate_estimate duration_ms=12.16 event=node_end
+2026-12-21T06:11:59+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=c4000185-8580-47d2-882b-3baa40b5eafd name=prepare_assessment event=node_start
+2026-12-21T06:11:59+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=c4000185-8580-47d2-882b-3baa40b5eafd name=prepare_assessment duration_ms=0.56 event=node_end
+2026-12-21T06:37:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=d2354ae2-3bec-41c0-91fd-8eb2b8dbd12b name=load_claim event=node_start
+2026-12-21T06:37:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=d2354ae2-3bec-41c0-91fd-8eb2b8dbd12b name=load_claim duration_ms=7.28 event=node_end
+2026-12-21T06:37:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=c13728cf-1c60-4f07-8e95-c38cbba92bca name=check_policy event=node_start
+2026-12-21T06:37:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=c13728cf-1c60-4f07-8e95-c38cbba92bca name=check_policy duration_ms=10.05 event=node_end
+2026-12-21T06:37:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=0d5d2ac0-5ef3-42c7-bc3a-edc49f39d49f name=retrieve_evidence event=node_start
+2026-12-21T06:37:24+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=0d5d2ac0-5ef3-42c7-bc3a-edc49f39d49f name=retrieve_evidence duration_ms=1731.48 event=node_end
+2026-12-21T06:37:24+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=b5a9dd40-95b6-4356-8c83-28efcbe8ab9c name=calculate_estimate event=node_start
+2026-12-21T06:37:24+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=b5a9dd40-95b6-4356-8c83-28efcbe8ab9c name=calculate_estimate duration_ms=2.76 event=node_end
+2026-12-21T06:37:24+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=c513baa2-8d01-4f32-b9b7-8237fb6305db name=prepare_assessment event=node_start
+2026-12-21T06:37:24+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=c513baa2-8d01-4f32-b9b7-8237fb6305db name=prepare_assessment duration_ms=0.47 event=node_end
+2026-12-21T07:44:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=cb9c6c7c-e430-4483-88b2-8249dfdde729 name=load_claim event=node_start
+2026-12-21T07:44:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=cb9c6c7c-e430-4483-88b2-8249dfdde729 name=load_claim duration_ms=7.66 event=node_end
+2026-12-21T07:44:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=c145b2b9-1ff9-4c36-8763-e031c0c92b1a name=check_policy event=node_start
+2026-12-21T07:44:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=c145b2b9-1ff9-4c36-8763-e031c0c92b1a name=check_policy duration_ms=11.26 event=node_end
+2026-12-21T07:44:23+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=e57ab709-3123-4457-afa7-ec58eab16275 name=retrieve_evidence event=node_start
+2026-12-21T07:44:26+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=e57ab709-3123-4457-afa7-ec58eab16275 name=retrieve_evidence duration_ms=3753.51 event=node_end
+2026-12-21T07:44:26+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=6dd11a70-3d6b-48c6-94d0-cdd6cc900699 name=calculate_estimate event=node_start
+2026-12-21T07:44:26+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=6dd11a70-3d6b-48c6-94d0-cdd6cc900699 name=calculate_estimate duration_ms=3.18 event=node_end
+2026-12-21T07:44:26+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=df61bb78-2aa8-484c-8d9b-54fc10fbe5b2 name=prepare_assessment event=node_start
+2026-12-21T07:44:26+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=df61bb78-2aa8-484c-8d9b-54fc10fbe5b2 name=prepare_assessment duration_ms=0.54 event=node_end
+2026-12-21T07:44:52+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=b1717a25-dded-459c-9ff2-962399aaef89 name=load_claim event=node_start
+2026-12-21T07:44:52+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=b1717a25-dded-459c-9ff2-962399aaef89 name=load_claim duration_ms=7.23 event=node_end
+2026-12-21T07:44:52+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=a01bc160-c550-4af2-a177-a6d29ab5a482 name=check_policy event=node_start
+2026-12-21T07:44:52+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=a01bc160-c550-4af2-a177-a6d29ab5a482 name=check_policy duration_ms=10.33 event=node_end
+2026-12-21T07:44:52+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=ebd430b7-ab66-4e90-9180-0ebd324a1a86 name=retrieve_evidence event=node_start
+2026-12-21T07:44:53+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=ebd430b7-ab66-4e90-9180-0ebd324a1a86 name=retrieve_evidence duration_ms=786.04 event=node_end
+2026-12-21T07:44:53+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=870298a6-23d5-43bc-be34-fde7bc2c4b94 name=calculate_estimate event=node_start
+2026-12-21T07:44:53+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=870298a6-23d5-43bc-be34-fde7bc2c4b94 name=calculate_estimate duration_ms=3.36 event=node_end
+2026-12-21T07:44:53+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=aac3da06-5aa8-4d2f-a0e9-854e8786aa05 name=prepare_assessment event=node_start
+2026-12-21T07:44:53+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=aac3da06-5aa8-4d2f-a0e9-854e8786aa05 name=prepare_assessment duration_ms=0.59 event=node_end
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=1b6ca7bf-1c08-40bb-8c67-ae160ad07c16 name=create_review_request event=node_start
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=1b6ca7bf-1c08-40bb-8c67-ae160ad07c16 name=create_review_request duration_ms=60.58 event=node_end
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=873ca22c-a612-43a9-a3ad-37fef5dcd00c name=await_human_review event=node_start
+2026-12-21T07:45:01+0000 ERROR knowledgehub.telemetry.callbacks pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=873ca22c-a612-43a9-a3ad-37fef5dcd00c name=await_human_review duration_ms=0.63 error_type=GraphInterrupt event=node_error
+2026-12-21T12:02:06+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=515b4994-e84d-4c11-a457-38a6566a6174 name=load_claim event=node_start
+2026-12-21T12:02:06+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=515b4994-e84d-4c11-a457-38a6566a6174 name=load_claim duration_ms=14.94 event=node_end
+2026-12-21T12:02:06+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=3bfcc9d8-90ab-486b-ba70-99a9322f94f9 name=check_policy event=node_start
+2026-12-21T12:02:06+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=3bfcc9d8-90ab-486b-ba70-99a9322f94f9 name=check_policy duration_ms=17.54 event=node_end
+2026-12-21T12:02:06+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=aa289b7a-ef91-44ce-a3b7-a1300def3e0e name=retrieve_evidence event=node_start
+2026-12-21T12:02:08+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=aa289b7a-ef91-44ce-a3b7-a1300def3e0e name=retrieve_evidence duration_ms=2131.63 event=node_end
+2026-12-21T12:02:08+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=bab1dd52-051e-4e2c-866e-6c32aa8f6879 name=calculate_estimate event=node_start
+2026-12-21T12:02:08+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=bab1dd52-051e-4e2c-866e-6c32aa8f6879 name=calculate_estimate duration_ms=5.96 event=node_end
+2026-12-21T12:02:08+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=c2a1ca4e-bf93-4386-902a-9f215bc4dcd9 name=prepare_assessment event=node_start
+2026-12-21T12:02:08+0000 INFO knowledgehub.telemetry.callbacks pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=c2a1ca4e-bf93-4386-902a-9f215bc4dcd9 name=prepare_assessment duration_ms=1.02 event=node_end

@@ -36,7 +36,7 @@ def dense_search(
     if collection.count() == 0:
         return []
 
-    records = collection.get(include=["metadatas"])
+    records = collection.get(include=["metadatas"]) #get all records/chunks with metadata
 
     allowed_ids = {
         chunk_id

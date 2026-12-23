@@ -5,7 +5,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 *.pyc
-logs/
 monitoring/tmp/
 artifacts/cache/
 .deepeval/

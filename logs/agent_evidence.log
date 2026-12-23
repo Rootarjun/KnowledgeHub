@@ -1,0 +1,28 @@
+2026-12-21T00:35:39+0530 INFO knowledgehub.telemetry.agent_evidence pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=2f39c12d-1dbb-439b-85b0-f95aad0c20cc name=evidence_specialist event=node_start
+2026-12-21T00:35:40+0530 INFO knowledgehub.telemetry.agent_evidence event=start
+2026-12-21T00:35:44+0530 INFO knowledgehub.telemetry.agent_evidence duration_ms=3587.9 event=end
+2026-12-21T00:35:44+0530 INFO knowledgehub.telemetry.agent_evidence pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=2f39c12d-1dbb-439b-85b0-f95aad0c20cc name=evidence_specialist duration_ms=4848.18 event=node_end
+2026-12-21T10:13:20+0530 INFO knowledgehub.telemetry.agent_evidence pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=fbff4418-ead6-44a3-8814-2495e049e943 name=evidence_specialist event=node_start
+2026-12-21T10:13:24+0530 INFO knowledgehub.telemetry.agent_evidence event=start
+2026-12-21T10:13:29+0530 INFO knowledgehub.telemetry.agent_evidence duration_ms=5077.71 event=end
+2026-12-21T10:13:29+0530 INFO knowledgehub.telemetry.agent_evidence pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=fbff4418-ead6-44a3-8814-2495e049e943 name=evidence_specialist duration_ms=8578.8 event=node_end
+2026-12-21T06:12:02+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=8255a569-0dbf-49ad-9931-67ff7d56dc60 name=evidence_specialist event=node_start
+2026-12-21T06:12:03+0000 INFO knowledgehub.telemetry.agent_evidence event=start
+2026-12-21T06:12:07+0000 INFO knowledgehub.telemetry.agent_evidence duration_ms=3086.16 event=end
+2026-12-21T06:12:07+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=8255a569-0dbf-49ad-9931-67ff7d56dc60 name=evidence_specialist duration_ms=4192.77 event=node_end
+2026-12-21T06:37:28+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=0994e929-d94e-4fef-8c13-d83c6c421ae4 name=evidence_specialist event=node_start
+2026-12-21T06:37:29+0000 INFO knowledgehub.telemetry.agent_evidence event=start
+2026-12-21T06:37:33+0000 INFO knowledgehub.telemetry.agent_evidence duration_ms=3590.5 event=end
+2026-12-21T06:37:33+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=0994e929-d94e-4fef-8c13-d83c6c421ae4 name=evidence_specialist duration_ms=4638.5 event=node_end
+2026-12-21T07:44:33+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=274a8965-3fa3-4058-9c46-61b0cac03441 name=evidence_specialist event=node_start
+2026-12-21T07:44:34+0000 INFO knowledgehub.telemetry.agent_evidence event=start
+2026-12-21T07:44:36+0000 INFO knowledgehub.telemetry.agent_evidence duration_ms=2277.71 event=end
+2026-12-21T07:44:36+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=274a8965-3fa3-4058-9c46-61b0cac03441 name=evidence_specialist duration_ms=3215.81 event=node_end
+2026-12-21T07:44:58+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=68d9b413-c649-44c3-817e-916272cf693f name=evidence_specialist event=node_start
+2026-12-21T07:44:59+0000 INFO knowledgehub.telemetry.agent_evidence event=start
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.agent_evidence duration_ms=2331.29 event=end
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=68d9b413-c649-44c3-817e-916272cf693f name=evidence_specialist duration_ms=3580.75 event=node_end
+2026-12-21T12:02:12+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=816b07e1-0055-4534-b9f3-aae4ffca2e6a name=evidence_specialist event=node_start
+2026-12-21T12:02:13+0000 INFO knowledgehub.telemetry.agent_evidence event=start
+2026-12-21T12:02:16+0000 INFO knowledgehub.telemetry.agent_evidence duration_ms=3222.77 event=end
+2026-12-21T12:02:16+0000 INFO knowledgehub.telemetry.agent_evidence pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=816b07e1-0055-4534-b9f3-aae4ffca2e6a name=evidence_specialist duration_ms=4539.73 event=node_end

@@ -1,0 +1,28 @@
+2026-12-21T00:35:44+0530 INFO knowledgehub.telemetry.agent_coordinator pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=78a46541-1a81-4bb8-9051-b7d6b8a49e5b name=assessment_coordinator event=node_start
+2026-12-21T00:35:44+0530 INFO knowledgehub.telemetry.agent_coordinator event=start
+2026-12-21T00:35:44+0530 INFO knowledgehub.telemetry.agent_coordinator duration_ms=0.15 event=end
+2026-12-21T00:35:44+0530 INFO knowledgehub.telemetry.agent_coordinator pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=78a46541-1a81-4bb8-9051-b7d6b8a49e5b name=assessment_coordinator duration_ms=0.46 event=node_end
+2026-12-21T10:13:29+0530 INFO knowledgehub.telemetry.agent_coordinator pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=06fb30f5-1864-4ef4-8909-90b2700d7209 name=assessment_coordinator event=node_start
+2026-12-21T10:13:29+0530 INFO knowledgehub.telemetry.agent_coordinator event=start
+2026-12-21T10:13:29+0530 INFO knowledgehub.telemetry.agent_coordinator duration_ms=0.16 event=end
+2026-12-21T10:13:29+0530 INFO knowledgehub.telemetry.agent_coordinator pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=06fb30f5-1864-4ef4-8909-90b2700d7209 name=assessment_coordinator duration_ms=1.56 event=node_end
+2026-12-21T06:12:07+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=1cd598f8-dbb3-468f-89b8-e48f8c0e79a8 name=assessment_coordinator event=node_start
+2026-12-21T06:12:07+0000 INFO knowledgehub.telemetry.agent_coordinator event=start
+2026-12-21T06:12:07+0000 INFO knowledgehub.telemetry.agent_coordinator duration_ms=0.64 event=end
+2026-12-21T06:12:07+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=1cd598f8-dbb3-468f-89b8-e48f8c0e79a8 name=assessment_coordinator duration_ms=1.76 event=node_end
+2026-12-21T06:37:33+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=a67421c2-328b-4064-870b-9b2a93482994 name=assessment_coordinator event=node_start
+2026-12-21T06:37:33+0000 INFO knowledgehub.telemetry.agent_coordinator event=start
+2026-12-21T06:37:33+0000 INFO knowledgehub.telemetry.agent_coordinator duration_ms=0.59 event=end
+2026-12-21T06:37:33+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=a67421c2-328b-4064-870b-9b2a93482994 name=assessment_coordinator duration_ms=1.71 event=node_end
+2026-12-21T07:44:36+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=ef66e73f-8ff5-4d3f-acc1-de4bdd622f9a name=assessment_coordinator event=node_start
+2026-12-21T07:44:36+0000 INFO knowledgehub.telemetry.agent_coordinator event=start
+2026-12-21T07:44:36+0000 INFO knowledgehub.telemetry.agent_coordinator duration_ms=0.62 event=end
+2026-12-21T07:44:36+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=ef66e73f-8ff5-4d3f-acc1-de4bdd622f9a name=assessment_coordinator duration_ms=1.8 event=node_end
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=aee7a28e-1099-4882-b334-51bb3af9b13f name=assessment_coordinator event=node_start
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.agent_coordinator event=start
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.agent_coordinator duration_ms=0.62 event=end
+2026-12-21T07:45:01+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=aee7a28e-1099-4882-b334-51bb3af9b13f name=assessment_coordinator duration_ms=1.55 event=node_end
+2026-12-21T12:02:16+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=eb9d9044-645b-4671-83c9-dfc43693c592 name=assessment_coordinator event=node_start
+2026-12-21T12:02:16+0000 INFO knowledgehub.telemetry.agent_coordinator event=start
+2026-12-21T12:02:16+0000 INFO knowledgehub.telemetry.agent_coordinator duration_ms=1.03 event=end
+2026-12-21T12:02:16+0000 INFO knowledgehub.telemetry.agent_coordinator pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=eb9d9044-645b-4671-83c9-dfc43693c592 name=assessment_coordinator duration_ms=3.57 event=node_end

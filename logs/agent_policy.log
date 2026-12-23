@@ -1,0 +1,28 @@
+2026-12-21T00:35:35+0530 INFO knowledgehub.telemetry.agent_policy pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=6c855378-5f04-47b8-a1c9-27136464780a name=policy_specialist event=node_start
+2026-12-21T00:35:35+0530 INFO knowledgehub.telemetry.agent_policy event=start
+2026-12-21T00:35:39+0530 INFO knowledgehub.telemetry.agent_policy duration_ms=4272.7 event=end
+2026-12-21T00:35:39+0530 INFO knowledgehub.telemetry.agent_policy pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=6c855378-5f04-47b8-a1c9-27136464780a name=policy_specialist duration_ms=4273.08 event=node_end
+2026-12-21T10:13:16+0530 INFO knowledgehub.telemetry.agent_policy pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=46840bdd-755e-41d5-80c5-c5970997c0e0 name=policy_specialist event=node_start
+2026-12-21T10:13:16+0530 INFO knowledgehub.telemetry.agent_policy event=start
+2026-12-21T10:13:20+0530 INFO knowledgehub.telemetry.agent_policy duration_ms=4178.49 event=end
+2026-12-21T10:13:20+0530 INFO knowledgehub.telemetry.agent_policy pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=46840bdd-755e-41d5-80c5-c5970997c0e0 name=policy_specialist duration_ms=4180.31 event=node_end
+2026-12-21T06:11:59+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=9a0f1f60-df1f-41a2-bc6e-cfbeda3582b1 name=policy_specialist event=node_start
+2026-12-21T06:11:59+0000 INFO knowledgehub.telemetry.agent_policy event=start
+2026-12-21T06:12:02+0000 INFO knowledgehub.telemetry.agent_policy duration_ms=3438.7 event=end
+2026-12-21T06:12:02+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=9a0f1f60-df1f-41a2-bc6e-cfbeda3582b1 name=policy_specialist duration_ms=3440.45 event=node_end
+2026-12-21T06:37:24+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=3e72820d-188a-4ddd-945c-13729ecb8f49 name=policy_specialist event=node_start
+2026-12-21T06:37:24+0000 INFO knowledgehub.telemetry.agent_policy event=start
+2026-12-21T06:37:28+0000 INFO knowledgehub.telemetry.agent_policy duration_ms=3886.34 event=end
+2026-12-21T06:37:28+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=3e72820d-188a-4ddd-945c-13729ecb8f49 name=policy_specialist duration_ms=3887.73 event=node_end
+2026-12-21T07:44:26+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=2f8b6c20-597a-431a-b422-a9af47419253 name=policy_specialist event=node_start
+2026-12-21T07:44:26+0000 INFO knowledgehub.telemetry.agent_policy event=start
+2026-12-21T07:44:33+0000 INFO knowledgehub.telemetry.agent_policy duration_ms=6887.78 event=end
+2026-12-21T07:44:33+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=2f8b6c20-597a-431a-b422-a9af47419253 name=policy_specialist duration_ms=6888.96 event=node_end
+2026-12-21T07:44:53+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=d998def7-7d40-4af8-8b3d-d046bcc7bd3a name=policy_specialist event=node_start
+2026-12-21T07:44:53+0000 INFO knowledgehub.telemetry.agent_policy event=start
+2026-12-21T07:44:58+0000 INFO knowledgehub.telemetry.agent_policy duration_ms=5258.69 event=end
+2026-12-21T07:44:58+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=d998def7-7d40-4af8-8b3d-d046bcc7bd3a name=policy_specialist duration_ms=5260.18 event=node_end
+2026-12-21T12:02:08+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=99e9c393-0bda-424b-ad8d-87500429a097 name=policy_specialist event=node_start
+2026-12-21T12:02:08+0000 INFO knowledgehub.telemetry.agent_policy event=start
+2026-12-21T12:02:12+0000 INFO knowledgehub.telemetry.agent_policy duration_ms=3796.59 event=end
+2026-12-21T12:02:12+0000 INFO knowledgehub.telemetry.agent_policy pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=99e9c393-0bda-424b-ad8d-87500429a097 name=policy_specialist duration_ms=3799.32 event=node_end

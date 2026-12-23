@@ -1,0 +1,281 @@
+2026-12-21T00:33:14+0530 INFO knowledgehub.telemetry.rag pid=2348 run_id=dd66952a-bbf1-411c-bf3a-7d2a355d398c name=hybrid_search event=retriever_start
+2026-12-21T00:33:16+0530 INFO knowledgehub.telemetry.rag pid=2348 run_id=dd66952a-bbf1-411c-bf3a-7d2a355d398c name=hybrid_search duration_ms=1901.95 result_count=5 event=retriever_end
+2026-12-21T00:33:21+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=4 retrieved_count=5 event=answer_end
+2026-12-21T00:35:34+0530 INFO knowledgehub.telemetry.rag pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=b979aa8a-6b5c-4abe-9b69-f83d1a8589fb name=hybrid_search event=retriever_start
+2026-12-21T00:35:35+0530 INFO knowledgehub.telemetry.rag pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=b979aa8a-6b5c-4abe-9b69-f83d1a8589fb name=hybrid_search duration_ms=1369.64 result_count=5 event=retriever_end
+2026-12-21T00:35:39+0530 INFO knowledgehub.telemetry.rag pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=4456eb5c-c823-4e4a-a3ff-3e299c60a7d3 name=hybrid_search event=retriever_start
+2026-12-21T00:35:40+0530 INFO knowledgehub.telemetry.rag pid=2348 thread_id=47875edc-5a0c-4659-ac68-a6d7d020ba2d run_id=4456eb5c-c823-4e4a-a3ff-3e299c60a7d3 name=hybrid_search duration_ms=1259.76 result_count=5 event=retriever_end
+2026-12-21T09:42:04+0530 ERROR knowledgehub.telemetry.rag pid=27060 name=retrieval:dense attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:42:04+0530 INFO knowledgehub.telemetry.rag pid=27060 name=retrieval:dense:fallback event=fallback_start
+2026-12-21T09:42:04+0530 INFO knowledgehub.telemetry.rag pid=27060 name=retrieval:dense:fallback event=fallback_success
+2026-12-21T09:42:06+0530 INFO knowledgehub.telemetry.rag event=access_denied
+2026-12-21T09:51:55+0530 ERROR knowledgehub.telemetry.rag pid=14268 name=retrieval:dense attempt=1 error_type=ValueError transient=False event=call_error
+2026-12-21T09:51:55+0530 INFO knowledgehub.telemetry.rag pid=14268 name=retrieval:dense:fallback event=fallback_start
+2026-12-21T09:51:55+0530 INFO knowledgehub.telemetry.rag pid=14268 name=retrieval:dense:fallback event=fallback_success
+2026-12-21T09:51:56+0530 INFO knowledgehub.telemetry.rag event=access_denied
+2026-12-21T10:13:14+0530 INFO knowledgehub.telemetry.rag pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=770ed9af-89fc-4eed-acf6-e160e7b80ed9 name=hybrid_search event=retriever_start
+2026-12-21T10:13:16+0530 INFO knowledgehub.telemetry.rag pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=770ed9af-89fc-4eed-acf6-e160e7b80ed9 name=hybrid_search duration_ms=2105.72 result_count=5 event=retriever_end
+2026-12-21T10:13:20+0530 INFO knowledgehub.telemetry.rag pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=11d934f6-8c73-4893-bc66-8e9c1eb540eb name=hybrid_search event=retriever_start
+2026-12-21T10:13:24+0530 INFO knowledgehub.telemetry.rag pid=23296 thread_id=a7f593c2-6c19-4c55-8002-8cc392ccbe4c run_id=11d934f6-8c73-4893-bc66-8e9c1eb540eb name=hybrid_search duration_ms=3499.21 result_count=5 event=retriever_end
+2026-12-21T06:11:57+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=a5506dcd-c67e-4277-b8ec-9a4984cb04bf name=hybrid_search event=retriever_start
+2026-12-21T06:11:59+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=a5506dcd-c67e-4277-b8ec-9a4984cb04bf name=hybrid_search duration_ms=1941.19 result_count=5 event=retriever_end
+2026-12-21T06:12:02+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=4e5400c9-61db-4d65-b402-95ff307fa042 name=hybrid_search event=retriever_start
+2026-12-21T06:12:03+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=f764efe6-41be-471e-ba74-beb9b9ffad93 run_id=4e5400c9-61db-4d65-b402-95ff307fa042 name=hybrid_search duration_ms=1104.01 result_count=5 event=retriever_end
+2026-12-21T06:12:35+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=c4bd062e-9935-4e36-b6c7-85fa6791b22b name=hybrid_search event=retriever_start
+2026-12-21T06:12:37+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=c4bd062e-9935-4e36-b6c7-85fa6791b22b name=hybrid_search duration_ms=2191.44 result_count=5 event=retriever_end
+2026-12-21T06:12:39+0000 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=5 event=answer_end
+2026-12-21T06:13:04+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=1f639299-fc38-4718-8b20-e5b6fd898986 name=hybrid_search event=retriever_start
+2026-12-21T06:13:08+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=1f639299-fc38-4718-8b20-e5b6fd898986 name=hybrid_search duration_ms=4387.64 result_count=5 event=retriever_end
+2026-12-21T06:13:12+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=1 retrieved_count=5 event=answer_end
+2026-12-21T06:14:10+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=c85620db-b052-40ee-b9ee-8e7a73a23682 name=hybrid_search event=retriever_start
+2026-12-21T06:14:12+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=c85620db-b052-40ee-b9ee-8e7a73a23682 name=hybrid_search duration_ms=2096.15 result_count=5 event=retriever_end
+2026-12-21T06:14:16+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=fc3efae7-1c53-4dc4-935e-33f82b3e83c8 name=hybrid_search event=retriever_start
+2026-12-21T06:14:17+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=fc3efae7-1c53-4dc4-935e-33f82b3e83c8 name=hybrid_search duration_ms=1044.92 result_count=5 event=retriever_end
+2026-12-21T06:14:21+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T06:20:49+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=fa5e5e1d-d7bf-4a0c-b692-6a3e26bcbf1b name=hybrid_search event=retriever_start
+2026-12-21T06:20:55+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=fa5e5e1d-d7bf-4a0c-b692-6a3e26bcbf1b name=hybrid_search duration_ms=5743.77 result_count=5 event=retriever_end
+2026-12-21T06:20:57+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a0acb924-a45b-46fa-a3dd-69deb2b2df3c name=hybrid_search event=retriever_start
+2026-12-21T06:20:58+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a0acb924-a45b-46fa-a3dd-69deb2b2df3c name=hybrid_search duration_ms=947.55 result_count=5 event=retriever_end
+2026-12-21T06:21:01+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T06:21:43+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a74467a1-0214-4cbc-aca4-608f7199f8b2 name=hybrid_search event=retriever_start
+2026-12-21T06:21:44+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a74467a1-0214-4cbc-aca4-608f7199f8b2 name=hybrid_search duration_ms=1067.36 result_count=5 event=retriever_end
+2026-12-21T06:21:46+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=ee1362e3-d64c-4a04-8738-a2acd78ad0b7 name=hybrid_search event=retriever_start
+2026-12-21T06:21:47+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=ee1362e3-d64c-4a04-8738-a2acd78ad0b7 name=hybrid_search duration_ms=822.9 result_count=5 event=retriever_end
+2026-12-21T06:21:50+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=4 retrieved_count=5 event=answer_end
+2026-12-21T06:22:30+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f9ff4988-4bcb-41b2-97e7-93956350fbcc name=hybrid_search event=retriever_start
+2026-12-21T06:22:31+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f9ff4988-4bcb-41b2-97e7-93956350fbcc name=hybrid_search duration_ms=985.04 result_count=5 event=retriever_end
+2026-12-21T06:22:34+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=4a93b477-9413-4eb7-8214-235f48e03797 name=hybrid_search event=retriever_start
+2026-12-21T06:22:35+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=4a93b477-9413-4eb7-8214-235f48e03797 name=hybrid_search duration_ms=1035.15 result_count=5 event=retriever_end
+2026-12-21T06:22:39+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=5 retrieved_count=5 event=answer_end
+2026-12-21T06:23:10+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=87bb02e1-a7d9-415e-9bbd-6022cbe4d3d8 name=hybrid_search event=retriever_start
+2026-12-21T06:23:12+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=87bb02e1-a7d9-415e-9bbd-6022cbe4d3d8 name=hybrid_search duration_ms=1568.37 result_count=5 event=retriever_end
+2026-12-21T06:23:14+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=65c9b109-2abc-45f0-869a-6baec6e48c4b name=hybrid_search event=retriever_start
+2026-12-21T06:23:16+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=65c9b109-2abc-45f0-869a-6baec6e48c4b name=hybrid_search duration_ms=1815.6 result_count=5 event=retriever_end
+2026-12-21T06:23:20+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=4 retrieved_count=5 event=answer_end
+2026-12-21T06:28:33+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f962eadd-29ea-41ca-b18c-1d46ce6fb07c name=hybrid_search event=retriever_start
+2026-12-21T06:28:34+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f962eadd-29ea-41ca-b18c-1d46ce6fb07c name=hybrid_search duration_ms=1472.34 result_count=5 event=retriever_end
+2026-12-21T06:28:39+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T12:02:49+0530 INFO knowledgehub.telemetry.rag pid=21960 run_id=219103e1-bbcd-49f8-8306-c64e66a15532 name=hybrid_search event=retriever_start
+2026-12-21T12:02:56+0530 INFO knowledgehub.telemetry.rag pid=21960 run_id=219103e1-bbcd-49f8-8306-c64e66a15532 name=hybrid_search duration_ms=6336.24 result_count=5 event=retriever_end
+2026-12-21T12:03:02+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T06:37:23+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=a591c82f-4f44-414c-9322-d293b7a4a10c name=hybrid_search event=retriever_start
+2026-12-21T06:37:24+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=a591c82f-4f44-414c-9322-d293b7a4a10c name=hybrid_search duration_ms=1730.35 result_count=5 event=retriever_end
+2026-12-21T06:37:28+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=66d7471e-89f2-4929-8684-aa0059a80cbe name=hybrid_search event=retriever_start
+2026-12-21T06:37:29+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=98964f4a-5701-43fd-80e4-f0d82ccd7198 run_id=66d7471e-89f2-4929-8684-aa0059a80cbe name=hybrid_search duration_ms=1046.04 result_count=5 event=retriever_end
+2026-12-21T07:44:23+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=44135210-c8df-44ab-921e-ee5c39cbbdcf name=hybrid_search event=retriever_start
+2026-12-21T07:44:26+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=44135210-c8df-44ab-921e-ee5c39cbbdcf name=hybrid_search duration_ms=3751.58 result_count=5 event=retriever_end
+2026-12-21T07:44:33+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=128f2665-8624-4d63-95af-31754cd62994 name=hybrid_search event=retriever_start
+2026-12-21T07:44:34+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=a5f7f86a-4916-4182-b533-57cbe96984f0 run_id=128f2665-8624-4d63-95af-31754cd62994 name=hybrid_search duration_ms=935.91 result_count=5 event=retriever_end
+2026-12-21T07:44:52+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=3a3198a8-f36f-44d6-82ba-ee3402dc8b8f name=hybrid_search event=retriever_start
+2026-12-21T07:44:53+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=3a3198a8-f36f-44d6-82ba-ee3402dc8b8f name=hybrid_search duration_ms=784.76 result_count=5 event=retriever_end
+2026-12-21T07:44:58+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=81d74857-302f-4446-aec2-d5e1ba9bcf74 name=hybrid_search event=retriever_start
+2026-12-21T07:44:59+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=54af3e22-b5f8-46a6-8304-b5c752e129a4 run_id=81d74857-302f-4446-aec2-d5e1ba9bcf74 name=hybrid_search duration_ms=1247.43 result_count=5 event=retriever_end
+2026-12-21T07:46:21+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f8b8ee32-6aa6-4a90-ab6b-aeff5f7fdf78 name=hybrid_search event=retriever_start
+2026-12-21T07:46:24+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f8b8ee32-6aa6-4a90-ab6b-aeff5f7fdf78 name=hybrid_search duration_ms=2931.82 result_count=5 event=retriever_end
+2026-12-21T07:46:51+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=8501bfc8-f45f-4aba-b5b7-6eea7535d35e name=hybrid_search event=retriever_start
+2026-12-21T07:46:52+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=8501bfc8-f45f-4aba-b5b7-6eea7535d35e name=hybrid_search duration_ms=1285.62 result_count=5 event=retriever_end
+2026-12-21T07:47:03+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T08:01:59+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=74b9bf1b-82fc-4e92-90f3-48526f2c8115 name=hybrid_search event=retriever_start
+2026-12-21T08:02:00+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=74b9bf1b-82fc-4e92-90f3-48526f2c8115 name=hybrid_search duration_ms=1554.4 result_count=5 event=retriever_end
+2026-12-21T08:02:23+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T08:23:31+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=e10488cb-60fb-4fdd-9cdc-9d858af6ab38 name=hybrid_search event=retriever_start
+2026-12-21T08:23:37+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=e10488cb-60fb-4fdd-9cdc-9d858af6ab38 name=hybrid_search duration_ms=5956.33 result_count=5 event=retriever_end
+2026-12-21T08:28:21+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=1f248b19-bb65-4e69-b947-fc8055a8c61a name=hybrid_search event=retriever_start
+2026-12-21T08:28:25+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=1 error_type=GoogleGenerativeAIError transient=False event=call_error
+2026-12-21T08:28:25+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense:fallback event=fallback_start
+2026-12-21T08:28:25+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense:fallback event=fallback_success
+2026-12-21T08:28:25+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=1f248b19-bb65-4e69-b947-fc8055a8c61a name=hybrid_search duration_ms=4071.89 result_count=5 event=retriever_end
+2026-12-21T08:28:43+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T08:28:49+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=10325a6f-9551-47aa-a3d0-bb66ab3f6c19 name=hybrid_search event=retriever_start
+2026-12-21T08:28:51+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=10325a6f-9551-47aa-a3d0-bb66ab3f6c19 name=hybrid_search duration_ms=1833.86 result_count=5 event=retriever_end
+2026-12-21T08:28:54+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=60781fe7-26f8-40e0-8ad8-6d8ea727bfc8 name=hybrid_search event=retriever_start
+2026-12-21T08:28:54+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=60781fe7-26f8-40e0-8ad8-6d8ea727bfc8 name=hybrid_search duration_ms=883.77 result_count=5 event=retriever_end
+2026-12-21T08:29:02+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T08:29:59+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=6addf53e-64cf-4122-a856-eff9f51390a9 name=hybrid_search event=retriever_start
+2026-12-21T08:30:00+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=6addf53e-64cf-4122-a856-eff9f51390a9 name=hybrid_search duration_ms=933.0 result_count=5 event=retriever_end
+2026-12-21T08:30:05+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=11f779a6-4bd9-4ad6-873c-e7cbbaf862c0 name=hybrid_search event=retriever_start
+2026-12-21T08:30:06+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=11f779a6-4bd9-4ad6-873c-e7cbbaf862c0 name=hybrid_search duration_ms=824.37 result_count=5 event=retriever_end
+2026-12-21T08:30:08+0000 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=5 event=answer_end
+2026-12-21T08:55:36+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=e4957b34-ade0-4903-b2c0-c9f9cf1ea34d name=hybrid_search event=retriever_start
+2026-12-21T08:55:41+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=1 error_type=GoogleGenerativeAIError transient=False event=call_error
+2026-12-21T08:55:41+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense:fallback event=fallback_start
+2026-12-21T08:55:41+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense:fallback event=fallback_success
+2026-12-21T08:55:41+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=e4957b34-ade0-4903-b2c0-c9f9cf1ea34d name=hybrid_search duration_ms=4857.43 result_count=5 event=retriever_end
+2026-12-21T08:55:58+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=c05b71b5-509e-46d6-a3af-133607b2db6b name=hybrid_search event=retriever_start
+2026-12-21T08:55:58+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=c05b71b5-509e-46d6-a3af-133607b2db6b name=hybrid_search duration_ms=1.28 result_count=5 event=retriever_end
+2026-12-21T08:56:50+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=e5d5a9a0-415c-4693-bf3c-900c1e9e7648 name=hybrid_search event=retriever_start
+2026-12-21T08:56:51+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=e5d5a9a0-415c-4693-bf3c-900c1e9e7648 name=hybrid_search duration_ms=1181.88 result_count=5 event=retriever_end
+2026-12-21T08:57:10+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-21T08:58:13+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=002f66bf-0735-4cf7-887f-50cc47e52707 name=hybrid_search event=retriever_start
+2026-12-21T08:58:14+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=002f66bf-0735-4cf7-887f-50cc47e52707 name=hybrid_search duration_ms=1075.44 result_count=5 event=retriever_end
+2026-12-21T08:58:16+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=99224c43-0041-4dea-bfba-f56e424a82cf name=hybrid_search event=retriever_start
+2026-12-21T08:58:17+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=99224c43-0041-4dea-bfba-f56e424a82cf name=hybrid_search duration_ms=1236.72 result_count=5 event=retriever_end
+2026-12-21T08:58:21+0000 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=5 event=answer_end
+2026-12-21T09:02:19+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=ca385be7-83b2-472d-9799-5d4240911b77 name=hybrid_search event=retriever_start
+2026-12-21T09:02:24+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=ca385be7-83b2-472d-9799-5d4240911b77 name=hybrid_search duration_ms=5609.78 result_count=5 event=retriever_end
+2026-12-21T09:03:28+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a1f38524-ed67-4f3e-ba28-dada7dfef8ee name=hybrid_search event=retriever_start
+2026-12-21T09:03:29+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a1f38524-ed67-4f3e-ba28-dada7dfef8ee name=hybrid_search duration_ms=991.31 result_count=5 event=retriever_end
+2026-12-21T09:03:32+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=e36fcbaf-05ae-43f8-bd23-f3a6b954dcac name=hybrid_search event=retriever_start
+2026-12-21T09:03:33+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=e36fcbaf-05ae-43f8-bd23-f3a6b954dcac name=hybrid_search duration_ms=977.21 result_count=5 event=retriever_end
+2026-12-21T09:04:06+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-21T14:53:57+0530 INFO knowledgehub.telemetry.rag pid=25508 run_id=6e151df9-9265-4c13-bb2d-c5b48c1c95c5 name=hybrid_search event=retriever_start
+2026-12-21T14:53:57+0530 INFO knowledgehub.telemetry.rag pid=25508 run_id=6e151df9-9265-4c13-bb2d-c5b48c1c95c5 name=hybrid_search duration_ms=444.81 result_count=0 event=retriever_end
+2026-12-21T14:53:57+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=0 event=answer_end
+2026-12-21T14:53:57+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-21T09:25:28+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=18c49c72-2ce2-49fb-9d88-9ac157abc4f5 name=hybrid_search event=retriever_start
+2026-12-21T09:25:30+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=18c49c72-2ce2-49fb-9d88-9ac157abc4f5 name=hybrid_search duration_ms=1533.63 result_count=5 event=retriever_end
+2026-12-21T09:25:47+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=6b289464-cb15-45ff-9bde-dd045cd9ee6c name=hybrid_search event=retriever_start
+2026-12-21T09:25:48+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=6b289464-cb15-45ff-9bde-dd045cd9ee6c name=hybrid_search duration_ms=1060.88 result_count=5 event=retriever_end
+2026-12-21T09:25:51+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=0631d304-b6a8-4bfe-9e6e-ef8b67323485 name=hybrid_search event=retriever_start
+2026-12-21T09:25:52+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=0631d304-b6a8-4bfe-9e6e-ef8b67323485 name=hybrid_search duration_ms=1079.24 result_count=5 event=retriever_end
+2026-12-21T09:26:01+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=1 retrieved_count=5 event=answer_end
+2026-12-21T09:26:31+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a1d4674a-b874-437b-86aa-04b797392dab name=hybrid_search event=retriever_start
+2026-12-21T09:26:32+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a1d4674a-b874-437b-86aa-04b797392dab name=hybrid_search duration_ms=745.52 result_count=5 event=retriever_end
+2026-12-21T09:26:39+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=04ca2550-7606-4f1f-85aa-83dae672652b name=hybrid_search event=retriever_start
+2026-12-21T09:26:41+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=04ca2550-7606-4f1f-85aa-83dae672652b name=hybrid_search duration_ms=1119.8 result_count=5 event=retriever_end
+2026-12-21T09:26:48+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=1 retrieved_count=5 event=answer_end
+2026-12-21T12:02:06+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=cbd65703-ff2f-41f5-9146-8a1da1a77587 name=hybrid_search event=retriever_start
+2026-12-21T12:02:08+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=cbd65703-ff2f-41f5-9146-8a1da1a77587 name=hybrid_search duration_ms=2129.25 result_count=5 event=retriever_end
+2026-12-21T12:02:12+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=d8b1b508-8a1f-4c16-908a-74cd27509aa3 name=hybrid_search event=retriever_start
+2026-12-21T12:02:13+0000 INFO knowledgehub.telemetry.rag pid=1 thread_id=d9227180-db5b-4674-95a8-9158aee04a11 run_id=d8b1b508-8a1f-4c16-908a-74cd27509aa3 name=hybrid_search duration_ms=1313.09 result_count=5 event=retriever_end
+2026-12-22T09:38:16+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=976a1fef-d743-4c26-a16d-bf34b10077bb name=hybrid_search event=retriever_start
+2026-12-22T09:38:17+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=976a1fef-d743-4c26-a16d-bf34b10077bb name=hybrid_search duration_ms=1321.67 result_count=5 event=retriever_end
+2026-12-22T09:42:48+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=efd8419a-55ac-41c0-b964-4796b4a39c39 name=hybrid_search event=retriever_start
+2026-12-22T09:42:49+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=efd8419a-55ac-41c0-b964-4796b4a39c39 name=hybrid_search duration_ms=1140.02 result_count=5 event=retriever_end
+2026-12-22T09:43:18+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=97ec0e96-bb38-41dc-a54b-4c6788ded82b name=hybrid_search event=retriever_start
+2026-12-22T09:43:19+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=97ec0e96-bb38-41dc-a54b-4c6788ded82b name=hybrid_search duration_ms=829.69 result_count=5 event=retriever_end
+2026-12-22T09:43:23+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T09:53:00+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=743e44d2-50f4-4d67-b2c7-c05e62c3311f name=hybrid_search event=retriever_start
+2026-12-22T09:53:01+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=743e44d2-50f4-4d67-b2c7-c05e62c3311f name=hybrid_search duration_ms=976.09 result_count=5 event=retriever_end
+2026-12-22T09:53:04+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=dac6bac9-5534-46ef-a806-21936c4551fe name=hybrid_search event=retriever_start
+2026-12-22T09:53:05+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=dac6bac9-5534-46ef-a806-21936c4551fe name=hybrid_search duration_ms=877.49 result_count=5 event=retriever_end
+2026-12-22T09:53:08+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T09:53:50+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f30a9f43-33d4-4cad-897f-52e3f47bf406 name=hybrid_search event=retriever_start
+2026-12-22T09:53:51+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f30a9f43-33d4-4cad-897f-52e3f47bf406 name=hybrid_search duration_ms=947.92 result_count=5 event=retriever_end
+2026-12-22T09:53:53+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f225a142-1e8e-4244-9f07-6d57d856555e name=hybrid_search event=retriever_start
+2026-12-22T09:53:53+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f225a142-1e8e-4244-9f07-6d57d856555e name=hybrid_search duration_ms=0.8 result_count=5 event=retriever_end
+2026-12-22T09:53:56+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T09:54:11+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f4df6bba-8382-4337-a778-2ab30e0d4928 name=hybrid_search event=retriever_start
+2026-12-22T09:54:12+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f4df6bba-8382-4337-a778-2ab30e0d4928 name=hybrid_search duration_ms=816.82 result_count=5 event=retriever_end
+2026-12-22T09:54:20+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=d39fd875-acaf-47b8-ad83-6442bdc64c9a name=hybrid_search event=retriever_start
+2026-12-22T09:54:20+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=d39fd875-acaf-47b8-ad83-6442bdc64c9a name=hybrid_search duration_ms=1.05 result_count=5 event=retriever_end
+2026-12-22T09:54:33+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T15:24:42+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:24:42+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:24:42+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=1 event=answer_end
+2026-12-22T15:25:22+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:25:22+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:25:22+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=1 event=answer_end
+2026-12-22T15:25:47+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:25:47+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:25:47+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=1 event=answer_end
+2026-12-22T15:26:20+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:26:20+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:26:20+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=1 event=answer_end
+2026-12-22T15:26:46+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:26:46+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:26:46+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=1 event=answer_end
+2026-12-22T15:27:10+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:27:10+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:27:10+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=1 event=answer_end
+2026-12-22T15:32:36+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:32:36+0530 INFO knowledgehub.telemetry.rag abstained=True retrieved_count=0 event=answer_end
+2026-12-22T15:32:36+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=1 retrieved_count=1 event=answer_end
+2026-12-22T15:42:25+0530 INFO knowledgehub.telemetry.rag event=access_denied
+2026-12-22T15:45:33+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=1 retrieved_count=1 event=answer_end
+2026-12-22T13:27:36+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f0835f92-b4e3-4cd2-ac5e-17e893ca8962 name=hybrid_search event=retriever_start
+2026-12-22T13:27:38+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=f0835f92-b4e3-4cd2-ac5e-17e893ca8962 name=hybrid_search duration_ms=1709.87 result_count=5 event=retriever_end
+2026-12-22T13:28:05+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=b06649ad-5d42-4167-ad4f-a86ace5b2a9e name=hybrid_search event=retriever_start
+2026-12-22T13:28:06+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=b06649ad-5d42-4167-ad4f-a86ace5b2a9e name=hybrid_search duration_ms=883.24 result_count=5 event=retriever_end
+2026-12-22T13:28:21+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=b15b43ab-c033-493b-bc0a-51454e672d1a name=hybrid_search event=retriever_start
+2026-12-22T13:28:22+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=b15b43ab-c033-493b-bc0a-51454e672d1a name=hybrid_search duration_ms=1029.22 result_count=5 event=retriever_end
+2026-12-22T13:28:28+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T13:36:46+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=c363fe94-dbbf-4cde-accd-c1b792111782 name=hybrid_search event=retriever_start
+2026-12-22T13:36:50+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=c363fe94-dbbf-4cde-accd-c1b792111782 name=hybrid_search duration_ms=4155.61 result_count=5 event=retriever_end
+2026-12-22T13:37:07+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=130d5608-df0e-4db2-af2f-cb1187c5b15e name=hybrid_search event=retriever_start
+2026-12-22T13:37:10+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=130d5608-df0e-4db2-af2f-cb1187c5b15e name=hybrid_search duration_ms=2876.6 result_count=5 event=retriever_end
+2026-12-22T13:37:23+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=2bb7c8c6-82c2-4817-935e-d08ff1faa1bd name=hybrid_search event=retriever_start
+2026-12-22T13:37:25+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=2bb7c8c6-82c2-4817-935e-d08ff1faa1bd name=hybrid_search duration_ms=1896.72 result_count=5 event=retriever_end
+2026-12-22T13:37:37+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T13:48:35+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=27663ba2-fe2c-4d3e-9123-50d1f13ddc1f name=hybrid_search event=retriever_start
+2026-12-22T13:48:39+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=1 error_type=GoogleGenerativeAIError transient=False event=call_error
+2026-12-22T13:48:39+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense:fallback event=fallback_start
+2026-12-22T13:48:39+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense:fallback event=fallback_success
+2026-12-22T13:48:39+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=27663ba2-fe2c-4d3e-9123-50d1f13ddc1f name=hybrid_search duration_ms=4210.37 result_count=5 event=retriever_end
+2026-12-22T13:49:33+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=19e82cd5-aa94-48ae-bb4a-26fd43df0b84 name=hybrid_search event=retriever_start
+2026-12-22T13:49:41+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=1 error_type=TimeoutError transient=True event=call_error
+2026-12-22T13:49:41+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=2 delay_ms=250.0 event=retry_scheduled
+2026-12-22T13:49:49+0000 ERROR knowledgehub.telemetry.rag pid=1 name=retrieval:dense attempt=2 error_type=TimeoutError transient=True event=call_error
+2026-12-22T13:49:49+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense:fallback event=fallback_start
+2026-12-22T13:49:49+0000 INFO knowledgehub.telemetry.rag pid=1 name=retrieval:dense:fallback event=fallback_success
+2026-12-22T13:49:49+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=19e82cd5-aa94-48ae-bb4a-26fd43df0b84 name=hybrid_search duration_ms=16295.46 result_count=5 event=retriever_end
+2026-12-22T13:50:55+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a6ee9f3c-594e-45d3-80fc-241750a54fd2 name=hybrid_search event=retriever_start
+2026-12-22T13:50:57+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=a6ee9f3c-594e-45d3-80fc-241750a54fd2 name=hybrid_search duration_ms=1699.82 result_count=5 event=retriever_end
+2026-12-22T13:50:59+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=14ee6014-48fb-4c3f-806a-8ddb0a563af8 name=hybrid_search event=retriever_start
+2026-12-22T13:51:00+0000 INFO knowledgehub.telemetry.rag pid=1 run_id=14ee6014-48fb-4c3f-806a-8ddb0a563af8 name=hybrid_search duration_ms=1083.38 result_count=5 event=retriever_end
+2026-12-22T13:51:03+0000 INFO knowledgehub.telemetry.rag abstained=False citation_count=1 retrieved_count=5 event=answer_end
+2026-12-22T19:23:33+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=b23c9189-d392-41cc-811f-a6ce442afcb8 name=hybrid_search event=retriever_start
+2026-12-22T19:23:35+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=b23c9189-d392-41cc-811f-a6ce442afcb8 name=hybrid_search duration_ms=1988.13 result_count=5 event=retriever_end
+2026-12-22T19:23:37+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=7b18d3aa-4a85-456f-87a0-c7e3bf0be332 name=hybrid_search event=retriever_start
+2026-12-22T19:23:37+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=7b18d3aa-4a85-456f-87a0-c7e3bf0be332 name=hybrid_search duration_ms=0.32 result_count=5 event=retriever_end
+2026-12-22T19:23:46+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=3f40a005-25ac-494e-9f0b-eb89b39c9c39 name=hybrid_search event=retriever_start
+2026-12-22T19:23:48+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=3f40a005-25ac-494e-9f0b-eb89b39c9c39 name=hybrid_search duration_ms=1707.59 result_count=5 event=retriever_end
+2026-12-22T19:23:49+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=8047ba38-481c-4298-89df-3741a5bc8e96 name=hybrid_search event=retriever_start
+2026-12-22T19:23:51+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=8047ba38-481c-4298-89df-3741a5bc8e96 name=hybrid_search duration_ms=1645.25 result_count=5 event=retriever_end
+2026-12-22T19:23:57+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T19:24:17+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=4dcd619b-b0da-43f3-a742-79e175d97572 name=hybrid_search event=retriever_start
+2026-12-22T19:24:19+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=4dcd619b-b0da-43f3-a742-79e175d97572 name=hybrid_search duration_ms=1570.92 result_count=5 event=retriever_end
+2026-12-22T19:24:20+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=d7774ffd-c3aa-4f07-8077-822d1fb09db4 name=hybrid_search event=retriever_start
+2026-12-22T19:24:21+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=d7774ffd-c3aa-4f07-8077-822d1fb09db4 name=hybrid_search duration_ms=1484.18 result_count=5 event=retriever_end
+2026-12-22T19:24:25+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T19:26:34+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=cc681d1b-f9bd-4d3e-ac85-44b9f63601d4 name=hybrid_search event=retriever_start
+2026-12-22T19:26:36+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=cc681d1b-f9bd-4d3e-ac85-44b9f63601d4 name=hybrid_search duration_ms=1545.27 result_count=5 event=retriever_end
+2026-12-22T19:26:38+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=797d0687-81d3-4eb3-a908-6c9d276c11c5 name=hybrid_search event=retriever_start
+2026-12-22T19:26:40+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=797d0687-81d3-4eb3-a908-6c9d276c11c5 name=hybrid_search duration_ms=1548.36 result_count=5 event=retriever_end
+2026-12-22T19:26:58+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=5 event=answer_end
+2026-12-22T19:27:04+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=0b9a7b36-022c-4b7f-b614-4cac8331c673 name=hybrid_search event=retriever_start
+2026-12-22T19:27:05+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=0b9a7b36-022c-4b7f-b614-4cac8331c673 name=hybrid_search duration_ms=1469.97 result_count=5 event=retriever_end
+2026-12-22T19:27:07+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=05c69942-b67b-4992-ac9f-f65cb827b016 name=hybrid_search event=retriever_start
+2026-12-22T19:27:09+0530 INFO knowledgehub.telemetry.rag pid=25172 run_id=05c69942-b67b-4992-ac9f-f65cb827b016 name=hybrid_search duration_ms=1640.51 result_count=5 event=retriever_end
+2026-12-22T19:27:19+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=5 event=answer_end
+2026-12-22T19:28:44+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=7c3dabc3-1505-4314-a04b-a8325f42f0c2 name=hybrid_search event=retriever_start
+2026-12-22T19:28:46+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=7c3dabc3-1505-4314-a04b-a8325f42f0c2 name=hybrid_search duration_ms=1880.4 result_count=5 event=retriever_end
+2026-12-22T19:28:49+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=0d6bf7a5-5cea-49e5-9b05-0d287ead808e name=hybrid_search event=retriever_start
+2026-12-22T19:28:50+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=0d6bf7a5-5cea-49e5-9b05-0d287ead808e name=hybrid_search duration_ms=1528.28 result_count=5 event=retriever_end
+2026-12-22T19:28:53+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=ab6edd16-2ff4-4ab6-a3d4-dfb9e1326405 name=hybrid_search event=retriever_start
+2026-12-22T19:28:54+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=ab6edd16-2ff4-4ab6-a3d4-dfb9e1326405 name=hybrid_search duration_ms=1486.94 result_count=5 event=retriever_end
+2026-12-22T19:29:04+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=2 retrieved_count=5 event=answer_end
+2026-12-22T19:29:38+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=5c7dce93-26a6-4714-9133-12c9f5f79a3c name=hybrid_search event=retriever_start
+2026-12-22T19:29:40+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=5c7dce93-26a6-4714-9133-12c9f5f79a3c name=hybrid_search duration_ms=1548.12 result_count=5 event=retriever_end
+2026-12-22T19:29:46+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=94ecd0f2-7348-4924-a6e2-3646f2242aa3 name=hybrid_search event=retriever_start
+2026-12-22T19:29:48+0530 INFO knowledgehub.telemetry.rag pid=25544 run_id=94ecd0f2-7348-4924-a6e2-3646f2242aa3 name=hybrid_search duration_ms=1958.19 result_count=5 event=retriever_end
+2026-12-22T19:29:52+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=1 retrieved_count=5 event=answer_end
+2026-12-22T19:37:52+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=7b5a754f-bef4-455d-8894-92fd3ddfdce3 name=hybrid_search event=retriever_start
+2026-12-22T19:37:54+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=7b5a754f-bef4-455d-8894-92fd3ddfdce3 name=hybrid_search duration_ms=1682.37 result_count=5 event=retriever_end
+2026-12-22T19:38:04+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=b0dd5220-10c1-4247-ad4d-261d5782829f name=hybrid_search event=retriever_start
+2026-12-22T19:38:06+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=b0dd5220-10c1-4247-ad4d-261d5782829f name=hybrid_search duration_ms=1484.52 result_count=5 event=retriever_end
+2026-12-22T19:38:09+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=5da79acc-98ae-4b9b-b138-5f4868410b43 name=hybrid_search event=retriever_start
+2026-12-22T19:38:10+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=5da79acc-98ae-4b9b-b138-5f4868410b43 name=hybrid_search duration_ms=1487.65 result_count=5 event=retriever_end
+2026-12-22T19:38:23+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T19:42:09+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=8209881a-e2a5-499e-8911-b9d739793161 name=hybrid_search event=retriever_start
+2026-12-22T19:42:12+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=8209881a-e2a5-499e-8911-b9d739793161 name=hybrid_search duration_ms=2551.55 result_count=5 event=retriever_end
+2026-12-22T19:42:14+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=a8f90700-54af-4403-b5f7-cccee04113eb name=hybrid_search event=retriever_start
+2026-12-22T19:42:16+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=a8f90700-54af-4403-b5f7-cccee04113eb name=hybrid_search duration_ms=2216.32 result_count=5 event=retriever_end
+2026-12-22T19:42:29+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=ef26ee70-2268-4ec3-b139-830c4ac7cb05 name=hybrid_search event=retriever_start
+2026-12-22T19:42:31+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=ef26ee70-2268-4ec3-b139-830c4ac7cb05 name=hybrid_search duration_ms=2518.38 result_count=5 event=retriever_end
+2026-12-22T19:42:35+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=70290074-8af7-49cb-b800-fd3ed72d0e63 name=hybrid_search event=retriever_start
+2026-12-22T19:42:37+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=70290074-8af7-49cb-b800-fd3ed72d0e63 name=hybrid_search duration_ms=2390.63 result_count=5 event=retriever_end
+2026-12-22T19:42:42+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
+2026-12-22T19:43:06+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=641211ae-e2d1-49ce-8f3a-82efcd8b4dd6 name=hybrid_search event=retriever_start
+2026-12-22T19:43:08+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=641211ae-e2d1-49ce-8f3a-82efcd8b4dd6 name=hybrid_search duration_ms=2696.5 result_count=5 event=retriever_end
+2026-12-22T19:43:18+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=4eb297e2-8139-49f9-803e-4c6790009458 name=hybrid_search event=retriever_start
+2026-12-22T19:43:18+0530 INFO knowledgehub.telemetry.rag pid=24608 run_id=4eb297e2-8139-49f9-803e-4c6790009458 name=hybrid_search duration_ms=0.53 result_count=5 event=retriever_end
+2026-12-22T19:43:37+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=1 retrieved_count=5 event=answer_end
+2026-12-22T19:44:47+0530 INFO knowledgehub.telemetry.rag pid=23584 run_id=b40b1bae-8b5c-41fd-a0d7-48d8985629f9 name=hybrid_search event=retriever_start
+2026-12-22T19:44:50+0530 INFO knowledgehub.telemetry.rag pid=23584 run_id=b40b1bae-8b5c-41fd-a0d7-48d8985629f9 name=hybrid_search duration_ms=2889.94 result_count=5 event=retriever_end
+2026-12-22T19:44:57+0530 INFO knowledgehub.telemetry.rag abstained=True citation_count=0 retrieved_count=5 event=answer_end
+2026-12-22T19:45:15+0530 INFO knowledgehub.telemetry.rag pid=23584 run_id=520cf441-a1fd-478c-8a15-9662b58ea318 name=hybrid_search event=retriever_start
+2026-12-22T19:45:18+0530 INFO knowledgehub.telemetry.rag pid=23584 run_id=520cf441-a1fd-478c-8a15-9662b58ea318 name=hybrid_search duration_ms=2462.38 result_count=5 event=retriever_end
+2026-12-22T19:45:25+0530 INFO knowledgehub.telemetry.rag pid=23584 run_id=8c7bb565-d1c5-41a6-b9c0-9b87b2241eee name=hybrid_search event=retriever_start
+2026-12-22T19:45:28+0530 INFO knowledgehub.telemetry.rag pid=23584 run_id=8c7bb565-d1c5-41a6-b9c0-9b87b2241eee name=hybrid_search duration_ms=2680.92 result_count=5 event=retriever_end
+2026-12-22T19:45:36+0530 INFO knowledgehub.telemetry.rag abstained=False citation_count=3 retrieved_count=5 event=answer_end
